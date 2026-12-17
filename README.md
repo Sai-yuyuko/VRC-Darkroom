@@ -3,7 +3,7 @@
 # VRC-Darkroom
 
 A lightweight, **CPU-only** background darkroom and **SteamVR wrist overlay** for **VRChat** photography.  
-It watches your VRChat photo folder (including `YYYY-MM` monthly subfolders), waits for VRChat and **VRCX** to finish writing metadata, applies adaptive color grading on the CPU without touching your GPU/VRAM, optionally renders a VRCX photography info frame, and exports ready-to-share photos to a separate folder.
+It watches your VRChat photo folder (including `YYYY-MM` monthly subfolders), waits for VRChat and [**VRCX**](https://github.com/vrcx-team/VRCX) to finish writing metadata, applies adaptive color grading on the CPU without touching your GPU/VRAM, optionally renders a VRCX photography info frame, and exports ready-to-share photos to a separate folder.
 
 ![VRC-Darkroom Hero Showcase](docs/images/hero-endless-hug.webp)
 
@@ -88,6 +88,22 @@ python build.py
 ```
 
 The portable application folder is output to `dist/VRC-Darkroom/`.
+
+---
+
+## Credits & Showcase Sources
+
+- **Companion Tool**: [**VRCX**](https://github.com/vrcx-team/VRCX) — writes VRChat world, author, and session metadata into PNG `Description` chunks used by VRC-Darkroom frames.
+- **Showcase Worlds**:
+  - [Endless hug / 永遠の抱擁](https://vrchat.com/home/world/wrld_226f5714-74cb-4569-a302-6069a80cf678)
+  - [Orion](https://vrchat.com/home/world/wrld_ff559130-dcd3-46cc-9758-b4fdedf1d2c9)
+  - [【公式】仮想空間＜ツクヨミ＞【超かぐや姫！】](https://vrchat.com/home/world/wrld_2dfd7562-8127-4091-856b-f34a2947b22b)
+  - [夕焼けの帰り道ーOn my way home in the Sunset](https://vrchat.com/home/world/wrld_854020c3-426a-4e55-b36a-65ecbbf5d491)
+- **Showcase Avatars**:
+  - [Eku (エク)](https://booth.pm/ja/items/7328764) — sep-neko-ya
+  - [Salt (ソルト)](https://booth.pm/ja/items/8962830) — あまとうさぎ (komado)
+  - [Plum (プラム)](https://booth.pm/ja/items/7770415) — あまとうさぎ (komado)
+  - [Manuka (マヌカ)](https://booth.pm/ja/items/5058077) — STUDIO JINGO
 
 ---
 

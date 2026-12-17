@@ -3,7 +3,7 @@
 # VRC-Darkroom
 
 一款轻量级、**纯 CPU 运行**的 **VRChat** 后台摄影暗房与 **SteamVR 左手悬浮控制面板**。  
-它会自动监听你的 VRChat 照片目录（含 `YYYY-MM` 按月子目录），等待 VRChat 与 **VRCX** 写完元数据后，在纯 CPU 上完成自适应调色（不占用游戏 GPU/显存），按需生成 VRCX 摄影信息边框，并安全导出到独立输出目录。
+它会自动监听你的 VRChat 照片目录（含 `YYYY-MM` 按月子目录），等待 VRChat 与 [**VRCX**](https://github.com/vrcx-team/VRCX) 写完元数据后，在纯 CPU 上完成自适应调色（不占用游戏 GPU/显存），按需生成 VRCX 摄影信息边框，并安全导出到独立输出目录。
 
 ![VRC-Darkroom 效果展示](docs/images/hero-endless-hug.webp)
 
@@ -88,6 +88,22 @@ python build.py
 ```
 
 打包结果将输出至 `dist/VRC-Darkroom/`。
+
+---
+
+## 致谢与样片来源
+
+- **相关工具**：[**VRCX**](https://github.com/vrcx-team/VRCX) —— 负责向 VRChat 照片 PNG 的 `Description` 中写入世界、摄影师与拍摄信息，为 VRC-Darkroom 相框提供元数据来源。
+- **样片世界**：
+  - [Endless hug / 永遠の抱擁](https://vrchat.com/home/world/wrld_226f5714-74cb-4569-a302-6069a80cf678)
+  - [Orion](https://vrchat.com/home/world/wrld_ff559130-dcd3-46cc-9758-b4fdedf1d2c9)
+  - [【公式】仮想空間＜ツクヨミ＞【超かぐや姫！】](https://vrchat.com/home/world/wrld_2dfd7562-8127-4091-856b-f34a2947b22b)
+  - [夕焼けの帰り道ーOn my way home in the Sunset](https://vrchat.com/home/world/wrld_854020c3-426a-4e55-b36a-65ecbbf5d491)
+- **出镜模型**：
+  - [Eku (エク)](https://booth.pm/ja/items/7328764) — sep-neko-ya
+  - [Salt (ソルト)](https://booth.pm/ja/items/8962830) — あまとうさぎ (komado)
+  - [Plum (プラム)](https://booth.pm/ja/items/7770415) — あまとうさぎ (komado)
+  - [Manuka (マヌカ)](https://booth.pm/ja/items/5058077) — STUDIO JINGO
 
 ---
 

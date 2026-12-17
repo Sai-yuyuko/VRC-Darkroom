@@ -3,7 +3,7 @@
 # VRC-Darkroom
 
 **VRChat** 向けの軽量・**CPU のみで動作する**バックグラウンド現像＆**SteamVR 左手オーバーレイ**ツールです。  
-VRChat の写真フォルダ（`YYYY-MM` 月別サブフォルダを含む）を自動監視し、VRChat と **VRCX** のメタデータ書き込み完了を待ってから CPU 上で適応カラーグレーディングを実行し（GPU / VRAM を消費しません）、必要に応じて VRCX フォトフレームを付けて別フォルダへ書き出します。
+VRChat の写真フォルダ（`YYYY-MM` 月別サブフォルダを含む）を自動監視し、VRChat と [**VRCX**](https://github.com/vrcx-team/VRCX) のメタデータ書き込み完了を待ってから CPU 上で適応カラーグレーディングを実行し（GPU / VRAM を消費しません）、必要に応じて VRCX フォトフレームを付けて別フォルダへ書き出します。
 
 ![VRC-Darkroom ヒーローイメージ](docs/images/hero-endless-hug.webp)
 
@@ -88,6 +88,22 @@ python build.py
 ```
 
 `dist/VRC-Darkroom/` にポータブル版が出力されます。
+
+---
+
+## クレジット＆作例情報
+
+- **連携ツール**：[**VRCX**](https://github.com/vrcx-team/VRCX) — PNG の `Description` チャンクにワールド名や撮影者情報を書き込み、VRC-Darkroom フォトフレームのメタデータ元となります。
+- **作例ワールド**：
+  - [Endless hug / 永遠の抱擁](https://vrchat.com/home/world/wrld_226f5714-74cb-4569-a302-6069a80cf678)
+  - [Orion](https://vrchat.com/home/world/wrld_ff559130-dcd3-46cc-9758-b4fdedf1d2c9)
+  - [【公式】仮想空間＜ツクヨミ＞【超かぐや姫！】](https://vrchat.com/home/world/wrld_2dfd7562-8127-4091-856b-f34a2947b22b)
+  - [夕焼けの帰り道ーOn my way home in the Sunset](https://vrchat.com/home/world/wrld_854020c3-426a-4e55-b36a-65ecbbf5d491)
+- **使用アバター**：
+  - [Eku (エク)](https://booth.pm/ja/items/7328764) — sep-neko-ya
+  - [Salt (ソルト)](https://booth.pm/ja/items/8962830) — あまとうさぎ (komado)
+  - [Plum (プラム)](https://booth.pm/ja/items/7770415) — あまとうさぎ (komado)
+  - [Manuka (マヌカ)](https://booth.pm/ja/items/5058077) — STUDIO JINGO
 
 ---
 
