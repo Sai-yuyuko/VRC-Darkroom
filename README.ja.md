@@ -34,11 +34,18 @@ VRChat の写真フォルダを監視し、VRChat と [**VRCX**](https://github.
 | :---: |
 | ![4 つのプリセット比較](docs/images/presets-grid.jpg) |
 
-### すりガラス風 VRCX フォトフレーム（`ツクヨミ`）
+### 3 種類の VRCX フォトフレーム（`ツクヨミ`）
 
-| すりガラス風フレーム |
-| :---: |
-| ![すりガラス風フレーム](docs/images/tsukuyomi-glass.jpg) |
+| ![クラシック白フレーム](docs/images/frame-classic-white.jpg) | ![暗室ブラックフレーム](docs/images/frame-darkroom-black.jpg) | ![すりガラスフレーム](docs/images/frame-blurred-glass.jpg) |
+| :---: | :---: | :---: |
+| **クラシック白 (Classic White)** | **暗室ブラック (Darkroom Black)** | **すりガラス (Blurred Glass)** |
+
+<details>
+<summary>すりガラスフレームを拡大表示</summary>
+
+![すりガラス風フレーム](docs/images/tsukuyomi-glass.jpg)
+
+</details>
 
 ### デスクトップ UI ＆ SteamVR 左手パネル
 

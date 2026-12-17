@@ -34,11 +34,18 @@ It watches your VRChat photo folder, waits for VRChat and [**VRCX**](https://git
 | :---: |
 | ![Four Color Presets](docs/images/presets-grid.jpg) |
 
-### VRCX Blurred Glass Frame (`ツクヨミ`)
+### Three VRCX Photo Frames (`ツクヨミ`)
 
-| Blurred Glass Photo Frame |
-| :---: |
-| ![Blurred Glass Frame](docs/images/tsukuyomi-glass.jpg) |
+| ![Classic White Frame](docs/images/frame-classic-white.jpg) | ![Darkroom Black Frame](docs/images/frame-darkroom-black.jpg) | ![Blurred Glass Frame](docs/images/frame-blurred-glass.jpg) |
+| :---: | :---: | :---: |
+| **Classic White** | **Darkroom Black** | **Blurred Glass** |
+
+<details>
+<summary>View Full-Size Blurred Glass Frame</summary>
+
+![Blurred Glass Frame Full Size](docs/images/tsukuyomi-glass.jpg)
+
+</details>
 
 ### Desktop Companion & SteamVR Left-Hand Overlay
 

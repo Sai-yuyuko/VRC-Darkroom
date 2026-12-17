@@ -34,11 +34,18 @@
 | :---: |
 | ![四套调色预设对比](docs/images/presets-grid.jpg) |
 
-### 毛玻璃 VRCX 摄影边框（`ツクヨミ`）
+### 三种 VRCX 摄影边框（`ツクヨミ`）
 
-| 毛玻璃悬浮边框效果 |
-| :---: |
-| ![毛玻璃悬浮边框效果](docs/images/tsukuyomi-glass.jpg) |
+| ![极简纯白边框](docs/images/frame-classic-white.jpg) | ![暗房深黑边框](docs/images/frame-darkroom-black.jpg) | ![毛玻璃悬浮边框](docs/images/frame-blurred-glass.jpg) |
+| :---: | :---: | :---: |
+| **极简纯白 (Classic White)** | **暗房深黑 (Darkroom Black)** | **毛玻璃悬浮 (Blurred Glass)** |
+
+<details>
+<summary>展开查看毛玻璃边框大图</summary>
+
+![毛玻璃悬浮边框效果](docs/images/tsukuyomi-glass.jpg)
+
+</details>
 
 ### 桌面端界面与 SteamVR 左手悬浮窗
 
