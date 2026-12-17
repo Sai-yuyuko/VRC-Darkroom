@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en" data-theme="dark" data-season="spring">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>VRC-Darkroom</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-orb bg-orb-sakura"></div>
+  <div class="bg-orb bg-orb-cerulean"></div>
+
+  <div class="app-shell">
+    <!-- Floating Pill Topbar -->
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <div>
+          <div class="brand-title">VRC-Darkroom</div>
+          <div class="brand-sub" data-i18n="subtitle">VRChat Auto Photo Optimizer</div>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <span class="pill-badge" id="lbl-counter">Processed: 0</span>
+        <span class="pill-badge status-badge" id="lbl-status">Idle</span>
+        <div class="season-switch" role="group" aria-label="Season">
+          <button class="season-btn is-active" data-season="spring" title="Spring · Hakugyokurou">🌸</button>
+          <button class="season-btn" data-season="summer" title="Summer · Firefly">🌿</button>
+          <button class="season-btn" data-season="autumn" title="Autumn · Reverie">🍁</button>
+          <button class="season-btn" data-season="winter" title="Winter · Silent Snow">❄</button>
+        </div>
+        <button class="icon-btn" id="btn-theme" title="Toggle Dark/Light">☀</button>
+        <div class="lang-switch" id="lang-switch" role="group" aria-label="Language">
+          <button class="lang-opt is-active" data-lang="en">EN</button>
+          <button class="lang-opt" data-lang="zh">中</button>
+          <button class="lang-opt" data-lang="ja">日</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Folders Card -->
+    <section class="card">
+      <div class="card-title" data-i18n="folders_section">Folders</div>
+      <div class="field-row">
+        <span class="field-label" data-i18n="watch_folder">Watch Folder</span>
+        <input type="text" id="inp-watch" />
+        <button class="btn" id="btn-browse-watch" data-i18n="browse">Browse</button>
+        <button class="btn" id="btn-detect-watch" data-i18n="auto_detect">Auto-Detect</button>
+      </div>
+      <div class="field-row">
+        <span class="field-label" data-i18n="output_folder">Output Folder</span>
+        <input type="text" id="inp-output" />
+        <button class="btn" id="btn-browse-output" data-i18n="browse">Browse</button>
+        <button class="btn" id="btn-open-output" data-i18n="open_folder">Open</button>
+      </div>
+      <label class="chk">
+        <input type="checkbox" id="chk-subfolders" checked />
+        <span data-i18n="preserve_subfolders">Preserve YYYY-MM subfolders</span>
+      </label>
+    </section>
+
+    <!-- Color Grading & Output Card -->
+    <section class="card">
+      <div class="card-title" data-i18n="grading_section">Color Grading & Output</div>
+      <div class="two-col">
+        <div class="control-group">
+          <span class="field-label" data-i18n="style_label">Preset Style</span>
+          <select id="sel-style">
+            <option value="adaptive_airy" data-i18n="style_adaptive_airy">Airy v3.7 (Default)</option>
+            <option value="natural" data-i18n="style_natural">Natural</option>
+            <option value="film" data-i18n="style_film">Film</option>
+            <option value="dream" data-i18n="style_dream">Dream</option>
+          </select>
+        </div>
+        <div class="control-group">
+          <span class="field-label" data-i18n="format_label">Output Format</span>
+          <div class="seg-group" id="seg-format">
+            <button class="seg-btn is-active" data-val="PNG">PNG</button>
+            <button class="seg-btn" data-val="JPEG">JPEG</button>
+            <button class="seg-btn" data-val="BOTH">BOTH</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="control-group">
+          <span class="field-label" data-i18n="frame_label">Photo Frame (VRCX)</span>
+          <select id="sel-frame">
+            <option value="none" data-i18n="frame_none">None</option>
+            <option value="classic_white" data-i18n="frame_classic_white">Classic White</option>
+            <option value="darkroom_black" data-i18n="frame_darkroom_black">Darkroom Black</option>
+            <option value="blurred_glass" data-i18n="frame_blurred_glass">Blurred Glass</option>
+          </select>
+        </div>
+        <div class="control-group frame-author-wrap">
+          <label class="chk" id="wrap-frame-author">
+            <input type="checkbox" id="chk-frame-author" />
+            <span data-i18n="show_frame_author">Show Photographer Name</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="res-row">
+        <span class="field-label" data-i18n="resolution_label">Target Resolution</span>
+        <div class="seg-group" id="seg-res">
+          <button class="seg-btn is-active" data-val="2560x1440">2560x1440</button>
+          <button class="seg-btn" data-val="all" data-i18n="res_all">All</button>
+          <button class="seg-btn" data-val="custom" data-i18n="res_custom">Custom</button>
+        </div>
+        <input type="text" id="inp-custom-res" value="1920x1080" disabled />
+        <label class="chk">
+          <input type="checkbox" id="chk-portrait" checked />
+          <span data-i18n="allow_portrait">Also match portrait (1440x2560)</span>
+        </label>
+        <label class="chk">
+          <input type="checkbox" id="chk-auto-strength" checked />
+          <span data-i18n="auto_strength">Auto Strength (0.3x–1.4x)</span>
+        </label>
+        <label class="chk">
+          <input type="checkbox" id="chk-highlights" checked />
+          <span data-i18n="highlight_protection">Auto highlight protection</span>
+        </label>
+      </div>
+
+      <div class="sliders-grid">
+        <div class="slider-box">
+          <label><span data-i18n="strength_lbl">Overall Strength</span><span id="val-strength">1.00x</span></label>
+          <input type="range" id="sld-strength" min="0.5" max="1.8" step="0.05" value="1.0" />
+        </div>
+        <div class="slider-box" id="box-jpeg">
+          <label><span data-i18n="jpeg_quality_lbl">JPEG Quality</span><span id="val-jpeg">92</span></label>
+          <input type="range" id="sld-jpeg" min="60" max="100" step="1" value="92" />
+        </div>
+        <div class="slider-box">
+          <label><span data-i18n="bloom_lbl">Bloom Intensity</span><span id="val-bloom">1.00x</span></label>
+          <input type="range" id="sld-bloom" min="0" max="2" step="0.05" value="1.0" />
+        </div>
+        <div class="slider-box">
+          <label><span data-i18n="sharpness_lbl">Sharpness</span><span id="val-sharpness">1.00x</span></label>
+          <input type="range" id="sld-sharpness" min="0" max="2" step="0.05" value="1.0" />
+        </div>
+      </div>
+    </section>
+
+    <!-- VRChat / VRCX & Behavior Card -->
+    <section class="card">
+      <div class="card-title" data-i18n="behavior_section">VRChat / VRCX & Behavior</div>
+      <div class="checks-grid">
+        <label class="control-group">
+          <span class="field-label" data-i18n="metadata_label">PNG metadata</span>
+          <select id="sel-metadata">
+            <option value="share" data-i18n="meta_share">Share</option>
+            <option value="private" data-i18n="meta_private">Private</option>
+            <option value="archive" data-i18n="meta_archive">Archive</option>
+          </select>
+        </label>
+        <label class="chk">
+          <input type="checkbox" id="chk-tray" checked />
+          <span data-i18n="minimize_to_tray">Minimize to system tray on close</span>
+        </label>
+        <label class="chk">
+          <input type="checkbox" id="chk-autostart-watch" />
+          <span data-i18n="auto_start_watching">Start watching automatically on launch</span>
+        </label>
+        <label class="chk">
+          <input type="checkbox" id="chk-win-startup" />
+          <span data-i18n="windows_startup">Launch at Windows startup</span>
+        </label>
+        <label class="chk">
+          <input type="checkbox" id="chk-vr-overlay" checked />
+          <span data-i18n="vr_overlay_enabled">VR Floating Overlay (SteamVR)</span>
+        </label>
+        <label class="control-group">
+          <span class="field-label" data-i18n="vr_binding_label">VR Overlay Shortcut</span>
+          <select id="sel-vr-binding">
+            <option value="right_a" data-i18n="vr_bind_right_a">Double-tap Right A</option>
+            <option value="right_b" data-i18n="vr_bind_right_b">Double-tap Right B</option>
+            <option value="left_x" data-i18n="vr_bind_left_x">Double-tap Left X</option>
+            <option value="left_y" data-i18n="vr_bind_left_y">Double-tap Left Y</option>
+            <option value="grip_a" data-i18n="vr_bind_grip_a">Right Grip + A</option>
+          </select>
+        </label>
+      </div>
+      <div class="slider-box">
+        <label><span data-i18n="settle_lbl">VRCX Settle Delay</span><span id="val-settle">1.2s</span></label>
+        <input type="range" id="sld-settle" min="0.3" max="3.0" step="0.1" value="1.2" />
+      </div>
+    </section>
+
+    <!-- Actions & Log Card -->
+    <section class="card log-card">
+      <div class="actions-row">
+        <button class="btn btn-primary" id="btn-toggle-watch" data-i18n="start_watching">Start Watching</button>
+        <button class="btn" id="btn-test-single" data-i18n="test_single">Test Single Photo</button>
+        <button class="btn" id="btn-batch" data-i18n="batch_folder">Batch Folder</button>
+      </div>
+      <div class="log-header">
+        <div class="card-title" data-i18n="log_section">Activity Log</div>
+        <button class="btn" id="btn-clear-log" data-i18n="clear_log">Clear</button>
+      </div>
+      <div class="log-box" id="log-box"></div>
+    </section>
+
+    <footer class="app-footer">
+      VRC-Darkroom v1.0.0 · <span class="footer-sig">Saigyouji UUZ</span>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+# Python environments & caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+
+# Build & distribution artifacts
+build/
+dist/
+*.spec
+*.log
+
+# Local test samples & temp files
+samples/
+tmp/
+.DS_Store
+Thumbs.db
