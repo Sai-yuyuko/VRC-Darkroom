@@ -2,8 +2,15 @@
 
 # VRC-Darkroom
 
+[![GitHub Release](https://img.shields.io/github/v/release/Sai-yuyuko/VRC-Darkroom?style=flat-square&color=d97757)](https://github.com/Sai-yuyuko/VRC-Darkroom/releases/latest)
+[![Windows 10/11](https://img.shields.io/badge/Windows-10%2F11-0078D6?style=flat-square&logo=windows)](https://github.com/Sai-yuyuko/VRC-Darkroom/releases/latest)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green?style=flat-square)](LICENSE)
+[![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=flat-square&logo=python&logoColor=white)](#方法-2ソースから起動)
+
 **VRChat** 向けの軽量・**CPU のみで動作する**バックグラウンド現像＆**SteamVR 左手オーバーレイ**ツールです。  
-VRChat の写真フォルダ（`YYYY-MM` 月別サブフォルダを含む）を自動監視し、VRChat と [**VRCX**](https://github.com/vrcx-team/VRCX) のメタデータ書き込み完了を待ってから CPU 上で適応カラーグレーディングを実行し（GPU / VRAM を消費しません）、必要に応じて VRCX フォトフレームを付けて別フォルダへ書き出します。
+VRChat の写真フォルダを監視し、VRChat と [**VRCX**](https://github.com/vrcx-team/VRCX) の情報書き込みを待ってから CPU 上で適応カラーグレーディングを行い（GPU / VRAM を消費しません）、必要に応じてフォトフレームを付けて別フォルダへ書き出します。
+
+> **[最新 Windows ポータブル版をダウンロード (ZIP)](https://github.com/Sai-yuyuko/VRC-Darkroom/releases/latest)** — インストール不要・展開して `VRC-Darkroom.exe` を起動するだけ。
 
 ![VRC-Darkroom ヒーローイメージ](docs/images/hero-endless-hug.webp)
 
@@ -21,51 +28,90 @@ VRChat の写真フォルダ（`YYYY-MM` 月別サブフォルダを含む）を
 | :---: |
 | ![ビフォー・アフター - Orion](docs/images/compare-orion.jpg) |
 
-### 4 種類のカラープリセット＆VRCX フォトフレーム
+### 4 種類のカラープリセット
 
-| 4 つのルック（`Natural` · `Airy` · `Film` · `Dream`） | すりガラス風 VRCX フレーム（`ツクヨミ`） |
-| :---: | :---: |
-| ![4 つのプリセット比較](docs/images/presets-grid.jpg) | ![すりガラス風フレーム](docs/images/tsukuyomi-glass.jpg) |
+| 4 つのルック（`Natural` · `Airy (Default)` · `Film` · `Dream`） |
+| :---: |
+| ![4 つのプリセット比較](docs/images/presets-grid.jpg) |
+
+### すりガラス風 VRCX フォトフレーム（`ツクヨミ`）
+
+| すりガラス風フレーム |
+| :---: |
+| ![すりガラス風フレーム](docs/images/tsukuyomi-glass.jpg) |
 
 ### デスクトップ UI ＆ SteamVR 左手パネル
 
-| 白玉楼グラスモーフィズム UI | SteamVR 左手リストパネル |
-| :---: | :---: |
-| ![デスクトップ UI](docs/images/desktop-ui.jpg) | ![SteamVR 左手オーバーレイ](docs/images/vr-overlay.jpg) |
+<p align="center">
+  <img src="docs/images/desktop-ui.jpg" width="560" alt="白玉楼グラスモーフィズム UI" />
+</p>
+
+<p align="center">
+  <img src="docs/images/vr-overlay.jpg" width="760" alt="SteamVR 左手リストパネル" />
+</p>
 
 ---
 
 ## 主な機能
 
-- **Adaptive Airy v3.7 CPU エンジン**（NumPy + Pillow のみ、VR 中の GPU / VRAM 負荷ゼロ）：
-  - **連続シーンブレンド**：昼光・夕焼け・逆光・夜景・イルミネーション夜景・ネオン・黄昏・ハイキー・低コントラスト・透過切り抜きを滑らかにブレンドし、連写時の色味ジャンプを防ぎます。
-  - **4 種類のプリセット**：**クリア / Airy**（`adaptive_airy`・標準）、**自然 / Natural**（`natural`・v3.3 ベース）、**フィルム / Film**（`film`）、**ドリーム / Dream**（`dream`）。
-  - **ハイライト＆肌色保護**：自動ハイライト保護と局所ゲイン減衰（`0.72–0.96`）・チャンネル別ソフトニー圧縮（`>0.85`）により、深い夜空・瞳・色白スキンの階調を守ります。
-  - **RGBA 透過切り抜き対応**：アルファ重み付き解析により透過領域の RGB 干渉を防ぎ、フリンジ防止のためブルームをスキップします。
-- **SteamVR 左手フローティングパネル**：
-  - VR 内でショートカット（標準：**右 A ダブルタップ**／右 B・左 X/Y・右グリップ + A に変更可能）から表示・非表示を切り替えられます。
-  - 左手首のタブレットのように追従し、右手レーザーポインター、ダブルバッファによるチラつきゼロ描画、ハプティクスフィードバックに対応。
-  - **SteamVR を勝手に起動しません**：Win32 プロセス監視（`vrserver.exe`）により、デスクトップ単体利用時に SteamVR が自動起動するのを防ぎます。
-- **VRCX 連携＆プライバシー保護**：
-  - **自動フォルダ検出**：`%LocalAppData%Low\VRChat\VRChat\config.json` の `picture_output_folder` を自動取得し、OneDrive リダイレクト環境でも `SHGetKnownFolderPath(FOLDERID_Pictures)` で正確に検出します。
-  - **並列書き込み待機**：最大 8 枚まで並列でファイル安定を待機（標準 `1.2s`）し、VRCX のメタデータ追記後に現像を開始します。
-  - **3 種類の VRCX フォトフレーム**：**クラシック白**・**暗室ブラック**・**すりガラス**（ワールド名と撮影者名のみを表示し、`players` リストは出力しません）。
-  - **3 段階のメタデータモード**：**写真共有**（ワールド/撮影者/時刻と ICC/DPI を保持し `players` を削除）、**プライバシー**（全メタデータ・タイムスタンプ・フレームを削除）、**アーカイブ**（VRCX データを完全保持）。
-  - **縦撮り対応**：`2560×1440` と縦向き `1440×2560` の両方に対応。
-- **デスクトップ UI ＆ CLI**：
-  - Edge WebView2（`pywebview`）による四季（春・夏・秋・冬）× ダーク/ライトテーマ、**EN / 中文 / 日本語** 切り替え、タスクトレイ常駐（`pystray`）、多重起動防止、ヘッドレス `--cli` モードを搭載。
+- **VR 中の GPU / VRAM 負荷ゼロ**：現像処理はすべて CPU で行うため、VRChat のフレームレートや VRAM に影響しません。
+- **シーンに合わせて馴染む 4 種類のプリセット**：**クリア / Airy**（標準）・**自然 / Natural**・**フィルム / Film**・**ドリーム / Dream** を搭載し、昼光・夕焼け・逆光・夜景・ネオンなどを滑らかに自動調整します。
+- **ハイライト＆色白肌保護**：深い夜空や瞳のハイライト、白髪・色白アバターの階調を白飛びさせずに保ちます。
+- **SteamVR 左手リストパネル**：VR 内で**右 A ダブルタップ**（変更可）すると左手首にパネルが出現し、右手レーザーでプリセットやフレームを切り替えられます。デスクトップ利用時に **SteamVR を勝手に起動しません**。
+- **3 種類の VRCX フォトフレーム**：**クラシック白**・**暗室ブラック**・**すりガラス**から選択可能。ワールド名・撮影者名・解像度・撮影日時を表示します（`players` リストは出力しません）。
+- **フォルダ自動検出＆縦撮り・透過対応**：OneDrive リダイレクト環境を含め VRChat 写真フォルダを自動検出し、`2560×1440` 横撮り・`1440×2560` 縦撮り・RGBA 透過切り抜きに対応します。
+- **日・英・中 3 言語デスクトップ UI**：四季テーマ × ダーク/ライト切り替え、タスクトレイ常駐、ヘッドレス `--cli` モードに対応。
+
+<details>
+<summary>技術詳細（エンジン・OpenVR 描画・パイプライン仕様）</summary>
+
+- **Adaptive Airy v3.7 CPU エンジン（NumPy + Pillow）**：
+  - 昼光・夕焼け・逆光・夜景・イルミネーション夜景・ネオン・黄昏・ハイキー・低コントラスト・透過切り抜きの連続マルチシーンブレンド。
+  - 局所ハイライトゲイン減衰（`0.72–0.96`）およびチャンネル別ソフトニー圧縮（`>0.85`）。
+  - 透過画像ではアルファ重み付き解析と空間ブルーム除外により、透過領域の色滲みや黒フリンジを防ぎます。
+- **並列書き込み待機プール**：最大 8 枚まで並列でファイル安定を待機（標準 `1.2s`）し、VRCX による PNG `Description` 追記後に現像を実行します。
+- **OpenVR オーバーレイ**：ダブルバッファ切り替えでクリック時のチラつきをゼロ化し、`vrserver.exe` 監視により SteamVR の自動起動を防止します。
+- **パス検出＆構成**：`%LocalAppData%Low\VRChat\VRChat\config.json` の `picture_output_folder` を参照し、`SHGetKnownFolderPath(FOLDERID_Pictures)` へフォールバック。Edge WebView2（`pywebview`）＋ `pystray` ＋多重起動防止を搭載。
+
+</details>
+
+---
+
+## プライバシーと元画像保護
+
+- **元画像は一切変更しません**：元の VRChat スクリーンショットは読み取り専用で扱い、加工済み画像は別フォルダへ書き出します。
+- **フレームに同室プレイヤーを載せません**：フレームには `world.name` と `author.displayName` のみを使用し、`players` リストは絶対に出力しません。
+- **3 段階のメタデータモード**：
+
+| モード | ワールド名・撮影者 | プレイヤー一覧 (`players`) | ICC / DPI | 元タイムスタンプ | フォトフレーム |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| **写真共有 (Share)** | 保持 | 削除 | 保持 | 保持 | 任意 |
+| **プライバシー (Private)** | 削除 | 削除 | 削除 | 削除 | 無効 |
+| **アーカイブ (Archive)** | 保持 | 保持 | 保持 | 保持 | 任意 |
 
 ---
 
 ## クイックスタート
 
+### 事前確認・動作環境
+
+- **対応 OS**：Windows 10 / 11（64-bit）。Windows 11 および最新の Windows 10 には **Microsoft Edge WebView2 ランタイム** が標準搭載されています（未導入の場合は [Microsoft Edge WebView2](https://developer.microsoft.com/en-us/microsoft-edge/webview2/) から導入してください）。
+- **VRCX は必須？**：**任意**です。VRCX なしでも自動カラーグレーディングと書き出しは動作します。フォトフレームにワールド名・撮影者名を入れたい場合のみ [**VRCX**](https://github.com/vrcx-team/VRCX) を併用してください。
+- **出力先と安全性**：元写真は上書きされず、別の出力フォルダへ保存されます（UI から変更可能）。
+- **SmartScreen / ウイルス対策ソフトについて**：署名なしのポータブル `.exe` のため、初回起動時に Windows SmartScreen が表示される場合があります（**詳細情報 → 実行**）。[GitHub Releases](https://github.com/Sai-yuyuko/VRC-Darkroom/releases/latest) 記載の SHA-256 ハッシュ値と照合できます：
+  ```powershell
+  Get-FileHash .\VRC-Darkroom-*-win64.zip -Algorithm SHA256
+  ```
+
 ### 方法 1：ポータブル版（推奨）
 
-1. [**GitHub Releases**](https://github.com/Sai-yuyuko/VRC-Darkroom/releases/latest) から `VRC-Darkroom-v1.0.0-win64.zip` をダウンロードします。
+1. [**GitHub Releases（最新版）**](https://github.com/Sai-yuyuko/VRC-Darkroom/releases/latest) から `VRC-Darkroom-*-win64.zip` をダウンロードします。
 2. 任意のフォルダに展開して `VRC-Darkroom.exe` を起動します。
 3. 自動検出された VRChat 写真フォルダと出力先を確認し、プリセットを選んで **監視を開始** をクリックします。
 
 ### 方法 2：ソースから起動
+
+**Python 3.10 – 3.12** が必要です（Python 3.12 で動作確認済み）：
 
 ```bash
 python -m venv .venv
@@ -91,6 +137,19 @@ python build.py
 
 ---
 
+## よくある質問・トラブルシューティング (FAQ)
+
+- **写真が自動で現像されません**  
+  UI で **監視を開始** がオンになっているか、監視フォルダが正しい VRChat 写真フォルダ（`YYYY-MM` サブフォルダ含む）を指しているか確認してください。`2560×1440` / `1440×2560` 以外の解像度で撮影する場合は、UI の解像度フィルタを変更または解除してください。
+- **フォトフレームにワールド名が出ません**  
+  VRChat 単体では PNG にワールド名が保存されないため、[**VRCX**](https://github.com/vrcx-team/VRCX) の写真メタデータ記録を有効にして起動しておく必要があります。書き込みが間に合わない場合は安定待機時間を `1.2s` 以上に設定してください。
+- **SteamVR で左手パネルが開きません**  
+  VR モードを使う前に SteamVR を起動しておき（本ツールから自動起動はしません）、デスクトップ UI で **VR オーバーレイ** が有効になっていることを確認した上で、**右 A ダブルタップ**（または変更したバインド）をお試しください。
+- **初回起動時に SmartScreen やセキュリティ警告が出ます**  
+  署名なしのオープンソース `.exe` では一般的に表示されます。[GitHub Releases](https://github.com/Sai-yuyuko/VRC-Darkroom/releases/latest) の SHA-256 ハッシュ値を確認するか、「方法 2：ソースから起動」をご利用ください。
+
+---
+
 ## クレジット＆作例情報
 
 - **連携ツール**：[**VRCX**](https://github.com/vrcx-team/VRCX) — PNG の `Description` チャンクにワールド名や撮影者情報を書き込み、VRC-Darkroom フォトフレームのメタデータ元となります。
@@ -107,6 +166,8 @@ python build.py
 
 ---
 
-## ライセンス
+## 免責事項・ライセンス
+
+VRC-Darkroom は個人開発の非公式ツールであり、**VRChat Inc. および VRCX 公式チームとは一切関係ありません**。ローカルに保存された画像ファイルのみを読み取り、VRChat クライアントへのインジェクトや改変は一切行いません。
 
 MIT — 詳細は [LICENSE](LICENSE) をご覧ください。同梱フォントのライセンスは [`LICENSES/`](LICENSES/) に記載されています。

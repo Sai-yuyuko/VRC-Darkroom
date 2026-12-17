@@ -2,8 +2,15 @@
 
 # VRC-Darkroom
 
+[![GitHub Release](https://img.shields.io/github/v/release/Sai-yuyuko/VRC-Darkroom?style=flat-square&color=d97757)](https://github.com/Sai-yuyuko/VRC-Darkroom/releases/latest)
+[![Windows 10/11](https://img.shields.io/badge/Windows-10%2F11-0078D6?style=flat-square&logo=windows)](https://github.com/Sai-yuyuko/VRC-Darkroom/releases/latest)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green?style=flat-square)](LICENSE)
+[![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=flat-square&logo=python&logoColor=white)](#option-2-run-from-source)
+
 A lightweight, **CPU-only** background darkroom and **SteamVR wrist overlay** for **VRChat** photography.  
-It watches your VRChat photo folder (including `YYYY-MM` monthly subfolders), waits for VRChat and [**VRCX**](https://github.com/vrcx-team/VRCX) to finish writing metadata, applies adaptive color grading on the CPU without touching your GPU/VRAM, optionally renders a VRCX photography info frame, and exports ready-to-share photos to a separate folder.
+It watches your VRChat photo folder, waits for VRChat and [**VRCX**](https://github.com/vrcx-team/VRCX) to finish writing photo info, applies adaptive color grading without touching your GPU/VRAM, optionally adds a photography info frame, and saves ready-to-share copies to a separate folder.
+
+> **[Download Latest Windows Release (Portable ZIP)](https://github.com/Sai-yuyuko/VRC-Darkroom/releases/latest)** — No installation required; extract and run `VRC-Darkroom.exe`.
 
 ![VRC-Darkroom Hero Showcase](docs/images/hero-endless-hug.webp)
 
@@ -21,51 +28,90 @@ It watches your VRChat photo folder (including `YYYY-MM` monthly subfolders), wa
 | :---: |
 | ![Before and After - Orion](docs/images/compare-orion.jpg) |
 
-### Four Color-Grading Presets & VRCX Photo Frames
+### Four Color-Grading Presets
 
-| 4 Looks (`Natural` · `Airy` · `Film` · `Dream`) | Blurred Glass VRCX Frame (`ツクヨミ`) |
-| :---: | :---: |
-| ![Four Color Presets](docs/images/presets-grid.jpg) | ![Blurred Glass Frame](docs/images/tsukuyomi-glass.jpg) |
+| 4 Looks (`Natural` · `Airy (Default)` · `Film` · `Dream`) |
+| :---: |
+| ![Four Color Presets](docs/images/presets-grid.jpg) |
+
+### VRCX Blurred Glass Frame (`ツクヨミ`)
+
+| Blurred Glass Photo Frame |
+| :---: |
+| ![Blurred Glass Frame](docs/images/tsukuyomi-glass.jpg) |
 
 ### Desktop Companion & SteamVR Left-Hand Overlay
 
-| Hakugyokurou Glassmorphic Desktop UI | SteamVR Left-Hand Wrist Panel |
-| :---: | :---: |
-| ![Desktop UI](docs/images/desktop-ui.jpg) | ![SteamVR Left-Hand Overlay](docs/images/vr-overlay.jpg) |
+<p align="center">
+  <img src="docs/images/desktop-ui.jpg" width="560" alt="Hakugyokurou Glassmorphic Desktop UI" />
+</p>
+
+<p align="center">
+  <img src="docs/images/vr-overlay.jpg" width="760" alt="SteamVR Left-Hand Wrist Panel" />
+</p>
 
 ---
 
 ## Key Features
 
-- **Adaptive Airy v3.7 CPU Engine** (pure NumPy + Pillow, zero GPU/VRAM overhead during VR):
-  - **Continuous Multi-Scene Blending**: Smoothly blends Daylight, Sunset, Backlit, Night, Illuminated Night, Neon, Dusk, High-Key, Low-Contrast, and Alpha-Weighted Cutout profiles without sudden shot-to-shot jumps.
-  - **Four Looks**: **Airy** (`adaptive_airy`, default), **Natural** (`natural`, v3.3 baseline), **Film** (`film`), and **Dream** (`dream`).
-  - **Highlight & Skin Protection**: Automatic + local highlight protection (`0.72–0.96`) with per-channel soft-knee roll-off (`>0.85`) preserves deep night skies, eyes, and pale-skin highlights.
-  - **RGBA Transparent Cutout Support**: Alpha-weighted tone analysis prevents hidden transparent RGB colors from tinting cutouts and skips spatial bloom to avoid edge halos.
-- **SteamVR Left-Hand Floating Overlay**:
-  - Toggle in VR with a remappable controller shortcut (default: **Double-tap Right A**; supports Right B, Left X, Left Y, Right Grip + A).
-  - Attaches to your left controller like a wrist tablet, with a pitched right-hand laser pointer, double-buffered zero-flicker rendering, and haptic feedback.
-  - **Never auto-launches SteamVR**: Uses a Win32 process guard (`vrserver.exe`) so desktop usage stays lightweight.
-- **VRCX-Aware Workflow & Privacy Modes**:
-  - **Auto Path Detection**: Reads `picture_output_folder` from `%LocalAppData%Low\VRChat\VRChat\config.json` and falls back to `SHGetKnownFolderPath(FOLDERID_Pictures)` (OneDrive-safe).
-  - **Concurrent Burst Settle Pool**: Up to 8 files settle concurrently (`1.2s` default) so VRCX finishes writing `Description` metadata before grading starts.
-  - **3 Optional Photo Frames**: **Classic White**, **Darkroom Black**, and **Blurred Glass** — reading `world.name` and `author.displayName` (never exposes `players`).
-  - **3 Metadata Modes**: **Share** (keeps world/author/time + ICC/DPI, strips `players`), **Private** (strips all metadata, timestamps, and frames), and **Archive** (keeps full original VRCX data).
-  - **Portrait Ready**: Matches both `2560×1440` and rotated `1440×2560` shots.
-- **Modern Desktop UI & CLI**:
-  - Edge WebView2 (`pywebview`) UI with 4 seasonal palettes (Spring / Summer / Autumn / Winter) × Dark/Light themes, **EN / 中文 / 日本語** switcher, system tray resident mode (`pystray`), single-instance guard, and headless `--cli` mode.
+- **Zero GPU / VRAM Overhead in VR**: Runs purely on the CPU so your VRChat frame rate and VRAM stay untouched while taking photos.
+- **4 Color-Grading Looks with Smooth Auto-Adaptation**: **Airy** (default), **Natural**, **Film**, and **Dream** automatically adapt to daylight, sunset, backlit portraits, night worlds, and neon scenes without jarring jumps between burst shots.
+- **Highlight & Skin-Tone Protection**: Keeps bright night skies, eyes, white hair, and pale-skin avatars detailed instead of blowing them out.
+- **SteamVR Left-Hand Wrist Panel**: Double-tap **Right A** (remappable) to summon a floating panel on your left wrist, switch presets/frames with a right-hand laser pointer, and feel haptic clicks—**never auto-launches SteamVR** when used on desktop.
+- **3 Optional VRCX Photo Frames**: **Classic White**, **Darkroom Black**, and **Blurred Glass**, showing the world name, photographer, resolution, and date (never exposes the `players` list).
+- **Automatic Folder Detection & Portrait Support**: Finds your VRChat `Pictures` folder automatically (even with OneDrive redirection) and supports both `2560×1440` landscape and `1440×2560` portrait shots, plus RGBA transparent cutouts.
+- **Trilingual Glassmorphic Desktop UI**: Switch between **English / 中文 / 日本語**, 4 seasonal palettes × Dark/Light themes, minimize to system tray, or run headless via `--cli`.
+
+<details>
+<summary>Technical Details (Engine, OpenVR Overlay, and Pipeline)</summary>
+
+- **Adaptive Airy v3.7 Engine (NumPy + Pillow)**:
+  - Continuous multi-scene blending across Daylight, Sunset, Backlit, Night, Illuminated Night, Neon, Dusk, High-Key, Low-Contrast, and Alpha-Weighted Cutout profiles.
+  - Local highlight protection (`0.72–0.96` gain roll-off) and per-channel soft-knee compression (`>0.85`).
+  - Alpha-weighted tone analysis prevents hidden RGB values in transparent areas from tinting cutouts and skips spatial bloom to avoid dark edge halos.
+- **Concurrent Burst Settle Pool**: Up to 8 files settle concurrently (`1.2s` default) so VRCX finishes appending `Description` metadata before grading starts.
+- **OpenVR Wrist Overlay**: Ping-pong double-buffered overlay textures eliminate 1-frame click flicker; a Win32 `vrserver.exe` process guard ensures SteamVR is never spawned automatically.
+- **Path & App Architecture**: Reads `picture_output_folder` from `%LocalAppData%Low\VRChat\VRChat\config.json` with `SHGetKnownFolderPath(FOLDERID_Pictures)` fallback; Edge WebView2 (`pywebview`), `pystray` tray integration, single-instance guard, and `--cli` mode.
+
+</details>
+
+---
+
+## Privacy & Non-Destructive Workflow
+
+- **Originals Are Never Modified**: VRC-Darkroom only reads your original VRChat screenshots and exports processed copies to a separate output folder.
+- **Frames Never Leak Player Lists**: Photo frames only read `world.name` and `author.displayName`; the `players` list is never rendered.
+- **Three Export Metadata Modes**:
+
+| Mode | World & Author | Players List | ICC Profile & DPI | Original Timestamps | Photo Frame |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| **Share** | Kept | Stripped | Kept | Kept | Optional |
+| **Private** | Stripped | Stripped | Stripped | Stripped | Disabled |
+| **Archive** | Kept | Kept | Kept | Kept | Optional |
 
 ---
 
 ## Quick Start
 
+### Prerequisites & Notes
+
+- **OS**: Windows 10 / 11 (64-bit). Built-in **Microsoft Edge WebView2 Runtime** is already included on Windows 11 and modern Windows 10; if missing, download it from [Microsoft Edge WebView2](https://developer.microsoft.com/en-us/microsoft-edge/webview2/).
+- **VRCX (Optional)**: Auto color grading works standalone without VRCX. [**VRCX**](https://github.com/vrcx-team/VRCX) is only needed if you want world names and photographer names embedded into photo frames.
+- **Output & Safety**: Your original VRChat photos are never overwritten; outputs go to a separate folder (configurable in the UI).
+- **SmartScreen / Antivirus Notice**: Because the portable `.exe` is unsigned, Windows SmartScreen may show a prompt on first launch (click **More info → Run anyway**). You can verify the download against the SHA-256 checksum on [GitHub Releases](https://github.com/Sai-yuyuko/VRC-Darkroom/releases/latest):
+  ```powershell
+  Get-FileHash .\VRC-Darkroom-*-win64.zip -Algorithm SHA256
+  ```
+
 ### Option 1: Portable Windows Release (Recommended)
 
-1. Download `VRC-Darkroom-v1.0.0-win64.zip` from [**GitHub Releases**](https://github.com/Sai-yuyuko/VRC-Darkroom/releases/latest).
+1. Download `VRC-Darkroom-*-win64.zip` from [**GitHub Releases (Latest)**](https://github.com/Sai-yuyuko/VRC-Darkroom/releases/latest).
 2. Extract the `VRC-Darkroom` folder anywhere and run `VRC-Darkroom.exe`.
-3. Click **Auto Detect** (if needed), pick your preset & frame, and click **Start Watching**.
+3. Confirm your detected VRChat photo folder & output folder, choose a preset and frame, and click **Start Watching**.
 
 ### Option 2: Run From Source
+
+Requires **Python 3.10 – 3.12** (tested on Python 3.12):
 
 ```bash
 python -m venv .venv
@@ -91,6 +137,19 @@ The portable application folder is output to `dist/VRC-Darkroom/`.
 
 ---
 
+## FAQ & Troubleshooting
+
+- **Photos aren't being processed?**  
+  Make sure **Start Watching** is active and your **Watch Folder** points to your VRChat `Pictures` directory (including `YYYY-MM` subfolders). If you take photos at a custom resolution other than `2560×1440` or `1440×2560`, adjust or clear the target resolution filter in the UI.
+- **The photo frame doesn't show the World name?**  
+  VRChat itself does not write world names into PNG files—[**VRCX**](https://github.com/vrcx-team/VRCX) must be running with photo metadata logging enabled. If VRCX writes slightly slowly, keep the settle delay at `1.2s` or higher.
+- **SteamVR left-hand panel doesn't appear?**  
+  Ensure SteamVR is already running before launching VR mode (VRC-Darkroom never auto-starts SteamVR), verify **VR Overlay** is enabled in the desktop UI, and try double-tapping **Right A** (or switch the binding in settings).
+- **Windows SmartScreen or Defender warns on first launch?**  
+  Unsigned open-source `.exe` builds often trigger SmartScreen initially. Verify the ZIP's SHA-256 hash against the [GitHub Releases](https://github.com/Sai-yuyuko/VRC-Darkroom/releases/latest) page, or run directly from source via Option 2.
+
+---
+
 ## Credits & Showcase Sources
 
 - **Companion Tool**: [**VRCX**](https://github.com/vrcx-team/VRCX) — writes VRChat world, author, and session metadata into PNG `Description` chunks used by VRC-Darkroom frames.
@@ -107,6 +166,8 @@ The portable application folder is output to `dist/VRC-Darkroom/`.
 
 ---
 
-## License
+## Disclaimer & License
+
+VRC-Darkroom is an independent, unofficial tool and is **not affiliated with VRChat Inc. or the VRCX team**. It only reads saved image files on disk and never injects into, hooks, or modifies the VRChat client.
 
 MIT — see [LICENSE](LICENSE). Bundled fonts are licensed under their respective terms in [`LICENSES/`](LICENSES/).
