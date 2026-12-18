@@ -18,6 +18,8 @@
 
 ## 实拍效果对比
 
+[英文开发手记 · 为什么我的程序把鸟居认成了夕阳？](docs/torii-sunset.md)
+
 ### 原片 vs Adaptive Airy v3.7
 
 | 暮色天灯人像（`Endless hug / 永遠の抱擁`） |
@@ -163,6 +165,7 @@ python build.py
 - **样片世界**：
   - [Endless hug / 永遠の抱擁](https://vrchat.com/home/world/wrld_226f5714-74cb-4569-a302-6069a80cf678)
   - [Orion](https://vrchat.com/home/world/wrld_ff559130-dcd3-46cc-9758-b4fdedf1d2c9)
+  - [Dissociation](https://vrchat.com/home/world/wrld_9aafec94-6592-450e-b5e8-21e441546835) — 开发手记中的城市夜景由 C1rnoo 拍摄
   - [【公式】仮想空間＜ツクヨミ＞【超かぐや姫！】](https://vrchat.com/home/world/wrld_2dfd7562-8127-4091-856b-f34a2947b22b)
   - [夕焼けの帰り道ーOn my way home in the Sunset](https://vrchat.com/home/world/wrld_854020c3-426a-4e55-b36a-65ecbbf5d491)
 - **出镜模型**：

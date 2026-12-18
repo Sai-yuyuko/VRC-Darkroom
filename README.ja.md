@@ -18,6 +18,8 @@ VRChat の写真フォルダを監視し、VRChat と [**VRCX**](https://github.
 
 ## ビフォー・アフター作例
 
+[開発ノート（英語） · なぜ鳥居を夕焼けと誤判定したのか](docs/torii-sunset.md)
+
 ### 原版 vs Adaptive Airy v3.7
 
 | 黄昏とランタンのポートレート（`Endless hug / 永遠の抱擁`） |
@@ -163,6 +165,7 @@ python build.py
 - **作例ワールド**：
   - [Endless hug / 永遠の抱擁](https://vrchat.com/home/world/wrld_226f5714-74cb-4569-a302-6069a80cf678)
   - [Orion](https://vrchat.com/home/world/wrld_ff559130-dcd3-46cc-9758-b4fdedf1d2c9)
+  - [Dissociation](https://vrchat.com/home/world/wrld_9aafec94-6592-450e-b5e8-21e441546835) — 開発ノートの夜景写真は C1rnoo が撮影
   - [【公式】仮想空間＜ツクヨミ＞【超かぐや姫！】](https://vrchat.com/home/world/wrld_2dfd7562-8127-4091-856b-f34a2947b22b)
   - [夕焼けの帰り道ーOn my way home in the Sunset](https://vrchat.com/home/world/wrld_854020c3-426a-4e55-b36a-65ecbbf5d491)
 - **使用アバター**：

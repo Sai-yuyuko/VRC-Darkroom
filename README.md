@@ -18,6 +18,8 @@ It watches your VRChat photo folder, waits for VRChat and [**VRCX**](https://git
 
 ## Visual Showcase
 
+**Engineering notes** · [Why Did My Program Mistake a Torii Gate for a Sunset?](docs/torii-sunset.md) — Adaptive Airy v3.5 and v3.7 on the same VRChat screenshot, with full-resolution samples and a reproducible test.
+
 ### Before & After — Adaptive Airy v3.7
 
 | Twilight Lantern Portrait (`Endless hug / 永遠の抱擁`) |
@@ -163,6 +165,7 @@ The portable application folder is output to `dist/VRC-Darkroom/`.
 - **Showcase Worlds**:
   - [Endless hug / 永遠の抱擁](https://vrchat.com/home/world/wrld_226f5714-74cb-4569-a302-6069a80cf678)
   - [Orion](https://vrchat.com/home/world/wrld_ff559130-dcd3-46cc-9758-b4fdedf1d2c9)
+  - [Dissociation](https://vrchat.com/home/world/wrld_9aafec94-6592-450e-b5e8-21e441546835) — cityscape photographed by C1rnoo for the [grading case study](docs/torii-sunset.md)
   - [【公式】仮想空間＜ツクヨミ＞【超かぐや姫！】](https://vrchat.com/home/world/wrld_2dfd7562-8127-4091-856b-f34a2947b22b)
   - [夕焼けの帰り道ーOn my way home in the Sunset](https://vrchat.com/home/world/wrld_854020c3-426a-4e55-b36a-65ecbbf5d491)
 - **Showcase Avatars**:
