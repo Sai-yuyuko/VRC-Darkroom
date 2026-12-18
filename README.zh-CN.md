@@ -32,9 +32,18 @@
 
 ### 四套调色预设
 
-| 四种风格（`Natural` · `Airy (Default)` · `Film` · `Dream`） |
-| :---: |
-| ![四套调色预设对比](docs/images/presets-grid.jpg) |
+| ![Airy - Endless hug](docs/images/look-airy.jpg) | ![Film - 空と海の境界](docs/images/look-film.jpg) |
+| :---: | :---: |
+| **Airy（通透，默认）** · `Endless hug / 永遠の抱擁` | **Film（胶片）** · `空と海の境界 - Where Sky Meets Sea` |
+| ![Natural - Sillent trees](docs/images/look-natural.jpg) | ![Dream - 星屑の記憶](docs/images/look-dream.jpg) |
+| **Natural（自然）** · `Sillent trees` | **Dream（梦幻）** · `星屑の記憶` |
+
+<details>
+<summary>展开查看同一张照片的四套预设对比</summary>
+
+![同一张照片的四套调色预设对比](docs/images/presets-grid.jpg)
+
+</details>
 
 ### 三种 VRCX 摄影边框（`ツクヨミ`）
 
@@ -168,6 +177,9 @@ python build.py
   - [Dissociation](https://vrchat.com/home/world/wrld_9aafec94-6592-450e-b5e8-21e441546835) — 开发手记中的城市夜景由 C1rnoo 拍摄
   - [【公式】仮想空間＜ツクヨミ＞【超かぐや姫！】](https://vrchat.com/home/world/wrld_2dfd7562-8127-4091-856b-f34a2947b22b)
   - [夕焼けの帰り道ーOn my way home in the Sunset](https://vrchat.com/home/world/wrld_854020c3-426a-4e55-b36a-65ecbbf5d491)
+  - [空と海の境界 - Where Sky Meets Sea](https://vrchat.com/home/world/wrld_da637424-23ca-47b9-a5aa-390c93cd1bbd)
+  - [Sillent trees](https://vrchat.com/home/world/wrld_3b449bdd-2186-4e04-9dac-3480d8505424)
+  - [星屑の記憶](https://vrchat.com/home/world/wrld_5a8d80b4-b8aa-43aa-a30d-12ab16ec3e51)
 - **出镜模型**：
   - [Eku (エク)](https://booth.pm/ja/items/7328764) — sep-neko-ya
   - [Salt (ソルト)](https://booth.pm/ja/items/8962830) — あまとうさぎ (komado)

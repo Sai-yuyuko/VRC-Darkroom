@@ -32,9 +32,18 @@ It watches your VRChat photo folder, waits for VRChat and [**VRCX**](https://git
 
 ### Four Color-Grading Presets
 
-| 4 Looks (`Natural` · `Airy (Default)` · `Film` · `Dream`) |
-| :---: |
-| ![Four Color Presets](docs/images/presets-grid.jpg) |
+| ![Airy - Endless hug](docs/images/look-airy.jpg) | ![Film - Where Sky Meets Sea](docs/images/look-film.jpg) |
+| :---: | :---: |
+| **Airy (Default)** · `Endless hug / 永遠の抱擁` | **Film** · `空と海の境界 - Where Sky Meets Sea` |
+| ![Natural - Sillent trees](docs/images/look-natural.jpg) | ![Dream - 星屑の記憶](docs/images/look-dream.jpg) |
+| **Natural** · `Sillent trees` | **Dream** · `星屑の記憶` |
+
+<details>
+<summary>Compare All 4 Presets on the Same Photo</summary>
+
+![Four Color Presets on Same Photo](docs/images/presets-grid.jpg)
+
+</details>
 
 ### Three VRCX Photo Frames (`ツクヨミ`)
 
@@ -168,6 +177,9 @@ The portable application folder is output to `dist/VRC-Darkroom/`.
   - [Dissociation](https://vrchat.com/home/world/wrld_9aafec94-6592-450e-b5e8-21e441546835) — cityscape photographed by C1rnoo for the [grading case study](docs/torii-sunset.md)
   - [【公式】仮想空間＜ツクヨミ＞【超かぐや姫！】](https://vrchat.com/home/world/wrld_2dfd7562-8127-4091-856b-f34a2947b22b)
   - [夕焼けの帰り道ーOn my way home in the Sunset](https://vrchat.com/home/world/wrld_854020c3-426a-4e55-b36a-65ecbbf5d491)
+  - [空と海の境界 - Where Sky Meets Sea](https://vrchat.com/home/world/wrld_da637424-23ca-47b9-a5aa-390c93cd1bbd)
+  - [Sillent trees](https://vrchat.com/home/world/wrld_3b449bdd-2186-4e04-9dac-3480d8505424)
+  - [星屑の記憶](https://vrchat.com/home/world/wrld_5a8d80b4-b8aa-43aa-a30d-12ab16ec3e51)
 - **Showcase Avatars**:
   - [Eku (エク)](https://booth.pm/ja/items/7328764) — sep-neko-ya
   - [Salt (ソルト)](https://booth.pm/ja/items/8962830) — あまとうさぎ (komado)

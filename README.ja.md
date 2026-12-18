@@ -32,9 +32,18 @@ VRChat の写真フォルダを監視し、VRChat と [**VRCX**](https://github.
 
 ### 4 種類のカラープリセット
 
-| 4 つのルック（`Natural` · `Airy (Default)` · `Film` · `Dream`） |
-| :---: |
-| ![4 つのプリセット比較](docs/images/presets-grid.jpg) |
+| ![Airy - Endless hug](docs/images/look-airy.jpg) | ![Film - 空と海の境界](docs/images/look-film.jpg) |
+| :---: | :---: |
+| **Airy（クリア・標準）** · `Endless hug / 永遠の抱擁` | **Film（フィルム）** · `空と海の境界 - Where Sky Meets Sea` |
+| ![Natural - Sillent trees](docs/images/look-natural.jpg) | ![Dream - 星屑の記憶](docs/images/look-dream.jpg) |
+| **Natural（自然）** · `Sillent trees` | **Dream（ドリーム）** · `星屑の記憶` |
+
+<details>
+<summary>同じ写真での 4 プリセット比較を見る</summary>
+
+![同じ写真での 4 プリセット比較](docs/images/presets-grid.jpg)
+
+</details>
 
 ### 3 種類の VRCX フォトフレーム（`ツクヨミ`）
 
@@ -168,6 +177,9 @@ python build.py
   - [Dissociation](https://vrchat.com/home/world/wrld_9aafec94-6592-450e-b5e8-21e441546835) — 開発ノートの夜景写真は C1rnoo が撮影
   - [【公式】仮想空間＜ツクヨミ＞【超かぐや姫！】](https://vrchat.com/home/world/wrld_2dfd7562-8127-4091-856b-f34a2947b22b)
   - [夕焼けの帰り道ーOn my way home in the Sunset](https://vrchat.com/home/world/wrld_854020c3-426a-4e55-b36a-65ecbbf5d491)
+  - [空と海の境界 - Where Sky Meets Sea](https://vrchat.com/home/world/wrld_da637424-23ca-47b9-a5aa-390c93cd1bbd)
+  - [Sillent trees](https://vrchat.com/home/world/wrld_3b449bdd-2186-4e04-9dac-3480d8505424)
+  - [星屑の記憶](https://vrchat.com/home/world/wrld_5a8d80b4-b8aa-43aa-a30d-12ab16ec3e51)
 - **使用アバター**：
   - [Eku (エク)](https://booth.pm/ja/items/7328764) — sep-neko-ya
   - [Salt (ソルト)](https://booth.pm/ja/items/8962830) — あまとうさぎ (komado)
