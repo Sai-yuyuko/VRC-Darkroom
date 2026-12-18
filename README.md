@@ -20,28 +20,30 @@ It watches your VRChat photo folder, waits for VRChat and [**VRCX**](https://git
 
 **Engineering notes** · [Why Did My Program Mistake a Torii Gate for a Sunset?](docs/torii-sunset.md) — Adaptive Airy v3.5 and v3.7 on the same VRChat screenshot, with full-resolution samples and a reproducible test.
 
-### Before & After — Adaptive Airy v3.7
+### Before & After — Four Looks
 
-| Twilight Lantern Portrait (`Endless hug / 永遠の抱擁`) |
+| **Airy (Default)** · `Endless hug / 永遠の抱擁` |
 | :---: |
-| ![Before and After - Endless hug](docs/images/compare-endless-hug.jpg) |
+| ![Before and After - Airy](docs/images/compare-airy.jpg) |
 
-| Starlight & Silhouette (`Orion`) |
+| **Film** · `空と海の境界 - Where Sky Meets Sea` |
 | :---: |
-| ![Before and After - Orion](docs/images/compare-orion.jpg) |
+| ![Before and After - Film](docs/images/compare-film.jpg) |
 
-### Four Color-Grading Presets
+| **Natural** · `Sillent trees` |
+| :---: |
+| ![Before and After - Natural](docs/images/compare-natural.jpg) |
 
-| ![Airy - Endless hug](docs/images/look-airy.jpg) | ![Film - Where Sky Meets Sea](docs/images/look-film.jpg) |
-| :---: | :---: |
-| **Airy (Default)** · `Endless hug / 永遠の抱擁` | **Film** · `空と海の境界 - Where Sky Meets Sea` |
-| ![Natural - Sillent trees](docs/images/look-natural.jpg) | ![Dream - 星屑の記憶](docs/images/look-dream.jpg) |
-| **Natural** · `Sillent trees` | **Dream** · `星屑の記憶` |
+| **Dream** · `星屑の記憶` |
+| :---: |
+| ![Before and After - Dream](docs/images/compare-dream.jpg) |
 
 <details>
-<summary>Compare All 4 Presets on the Same Photo</summary>
+<summary>More examples: all 4 looks on the same photo, plus Airy on <code>Orion</code></summary>
 
 ![Four Color Presets on Same Photo](docs/images/presets-grid.jpg)
+
+![Before and After - Orion](docs/images/compare-orion.jpg)
 
 </details>
 

@@ -20,28 +20,30 @@ VRChat の写真フォルダを監視し、VRChat と [**VRCX**](https://github.
 
 [開発ノート（英語） · なぜ鳥居を夕焼けと誤判定したのか](docs/torii-sunset.md)
 
-### 原版 vs Adaptive Airy v3.7
+### 4 種類のルック ビフォー・アフター
 
-| 黄昏とランタンのポートレート（`Endless hug / 永遠の抱擁`） |
+| **Airy（クリア・標準）** · `Endless hug / 永遠の抱擁` |
 | :---: |
-| ![ビフォー・アフター - Endless hug](docs/images/compare-endless-hug.jpg) |
+| ![ビフォー・アフター - Airy](docs/images/compare-airy.jpg) |
 
-| 星空とシルエット（`Orion`） |
+| **Film（フィルム）** · `空と海の境界 - Where Sky Meets Sea` |
 | :---: |
-| ![ビフォー・アフター - Orion](docs/images/compare-orion.jpg) |
+| ![ビフォー・アフター - Film](docs/images/compare-film.jpg) |
 
-### 4 種類のカラープリセット
+| **Natural（自然）** · `Sillent trees` |
+| :---: |
+| ![ビフォー・アフター - Natural](docs/images/compare-natural.jpg) |
 
-| ![Airy - Endless hug](docs/images/look-airy.jpg) | ![Film - 空と海の境界](docs/images/look-film.jpg) |
-| :---: | :---: |
-| **Airy（クリア・標準）** · `Endless hug / 永遠の抱擁` | **Film（フィルム）** · `空と海の境界 - Where Sky Meets Sea` |
-| ![Natural - Sillent trees](docs/images/look-natural.jpg) | ![Dream - 星屑の記憶](docs/images/look-dream.jpg) |
-| **Natural（自然）** · `Sillent trees` | **Dream（ドリーム）** · `星屑の記憶` |
+| **Dream（ドリーム）** · `星屑の記憶` |
+| :---: |
+| ![ビフォー・アフター - Dream](docs/images/compare-dream.jpg) |
 
 <details>
-<summary>同じ写真での 4 プリセット比較を見る</summary>
+<summary>その他の作例：同じ写真での 4 プリセット比較と <code>Orion</code> の Airy 比較</summary>
 
 ![同じ写真での 4 プリセット比較](docs/images/presets-grid.jpg)
+
+![ビフォー・アフター - Orion](docs/images/compare-orion.jpg)
 
 </details>
 

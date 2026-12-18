@@ -20,28 +20,30 @@
 
 [英文开发手记 · 为什么我的程序把鸟居认成了夕阳？](docs/torii-sunset.md)
 
-### 原片 vs Adaptive Airy v3.7
+### 四种风格前后对比
 
-| 暮色天灯人像（`Endless hug / 永遠の抱擁`） |
+| **Airy（通透，默认）** · `Endless hug / 永遠の抱擁` |
 | :---: |
-| ![原片与 Airy v3.7 对比 - Endless hug](docs/images/compare-endless-hug.jpg) |
+| ![原片与 Airy 对比](docs/images/compare-airy.jpg) |
 
-| 星海逆光剪影（`Orion`） |
+| **Film（胶片）** · `空と海の境界 - Where Sky Meets Sea` |
 | :---: |
-| ![原片与 Airy v3.7 对比 - Orion](docs/images/compare-orion.jpg) |
+| ![原片与 Film 对比](docs/images/compare-film.jpg) |
 
-### 四套调色预设
+| **Natural（自然）** · `Sillent trees` |
+| :---: |
+| ![原片与 Natural 对比](docs/images/compare-natural.jpg) |
 
-| ![Airy - Endless hug](docs/images/look-airy.jpg) | ![Film - 空と海の境界](docs/images/look-film.jpg) |
-| :---: | :---: |
-| **Airy（通透，默认）** · `Endless hug / 永遠の抱擁` | **Film（胶片）** · `空と海の境界 - Where Sky Meets Sea` |
-| ![Natural - Sillent trees](docs/images/look-natural.jpg) | ![Dream - 星屑の記憶](docs/images/look-dream.jpg) |
-| **Natural（自然）** · `Sillent trees` | **Dream（梦幻）** · `星屑の記憶` |
+| **Dream（梦幻）** · `星屑の記憶` |
+| :---: |
+| ![原片与 Dream 对比](docs/images/compare-dream.jpg) |
 
 <details>
-<summary>展开查看同一张照片的四套预设对比</summary>
+<summary>更多样片：同一张照片的四套预设对比，以及 <code>Orion</code> 的 Airy 对比</summary>
 
 ![同一张照片的四套调色预设对比](docs/images/presets-grid.jpg)
+
+![原片与 Airy 对比 - Orion](docs/images/compare-orion.jpg)
 
 </details>
 
