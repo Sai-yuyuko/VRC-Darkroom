@@ -13,6 +13,7 @@ from PIL import Image, PngImagePlugin
 from .airy import classify, grade
 from .config import OptimizerConfig
 from .frame import FrameConfig, apply_photo_frame, extract_vrcx_metadata
+from .watermark import WatermarkConfig, apply_watermark
 
 VALID_EXTENSIONS = {".png", ".jpg", ".jpeg", ".webp"}
 AVAILABLE_STYLES = {
@@ -20,12 +21,14 @@ AVAILABLE_STYLES = {
     "natural": "Natural (v3.3)",
     "film": "Film",
     "dream": "Dream",
+    "none": "Original (No Grading)",
 }
 PRESET_DISPLAY_LABELS = {
     "adaptive_airy": "Adaptive Airy",
     "natural": "Natural",
     "film": "Film",
     "dream": "Dream",
+    "none": "Original",
 }
 
 
@@ -107,6 +110,8 @@ class ImageOptimizer:
     def __init__(self, config: OptimizerConfig):
         self.config = config
         self.last_scene = None
+        self.last_watermark_warning: Optional[str] = None
+        self.last_skip_reason: Optional[str] = None
 
     def apply(self, img: Image.Image) -> Image.Image:
         """Apply the configured style, preserving alpha when transparent."""
@@ -120,6 +125,11 @@ class ImageOptimizer:
                 f"Unsupported style: {style}. Available: {list(AVAILABLE_STYLES)}"
             )
 
+        if style == "none":
+            if alpha is not None:
+                return Image.merge("RGBA", (*rgb.split(), alpha))
+            return rgb
+
         graded, self.last_scene = grade(rgb, alpha, self.config)
         if alpha is not None:
             return Image.merge("RGBA", (*graded.split(), alpha))
@@ -127,6 +137,8 @@ class ImageOptimizer:
 
     def process_file(self, src_path: Path) -> Optional[list[Path]]:
         """Process a single photo and write outputs. Returns None if skipped by size."""
+        self.last_watermark_warning = None
+        self.last_skip_reason = None
         if src_path.resolve().parent == self.config.output_dir.resolve():
             raise ValueError("Choose an output folder separate from the source folder")
         src_stat = src_path.stat()
@@ -134,6 +146,7 @@ class ImageOptimizer:
             if not matches_target_size(
                 img.size, self.config.target_size, self.config.allow_portrait
             ):
+                self.last_skip_reason = "size"
                 return None
             mode = self.config.metadata_mode if self.config.preserve_metadata else "private"
             frame_meta = None
@@ -154,6 +167,21 @@ class ImageOptimizer:
             result = self.apply(img)
             result.info.clear()
 
+        watermark_applied = False
+        if self.config.watermark_enabled:
+            result, self.last_watermark_warning = apply_watermark(
+                result,
+                WatermarkConfig(
+                    enabled=self.config.watermark_enabled,
+                    path=self.config.watermark_path,
+                    position=self.config.watermark_position,
+                    scale=self.config.watermark_scale,
+                    opacity=self.config.watermark_opacity,
+                ),
+            )
+            watermark_applied = self.last_watermark_warning is None
+
+        frame_applied = False
         if (
             frame_meta is not None
             and self.config.frame_style != "none"
@@ -170,6 +198,11 @@ class ImageOptimizer:
                     ),
                 ),
             )
+            frame_applied = True
+
+        if self.config.style == "none" and not watermark_applied and not frame_applied:
+            self.last_skip_reason = "no_op"
+            return None
 
         watch_root = self.config.watch_dir.resolve()
         src_resolved = src_path.resolve()
@@ -182,7 +215,15 @@ class ImageOptimizer:
             out_folder = self.config.output_dir
 
         out_folder.mkdir(parents=True, exist_ok=True)
-        stem = src_path.stem
+        if self.config.style == "none":
+            if watermark_applied and frame_applied:
+                stem = f"{src_path.stem}_Signed_Framed"
+            elif watermark_applied:
+                stem = f"{src_path.stem}_Signed"
+            else:
+                stem = f"{src_path.stem}_Framed"
+        else:
+            stem = src_path.stem
         fmt = self.config.output_format.upper()
         saved_paths: list[Path] = []
         if out_folder.resolve() == src_resolved.parent:

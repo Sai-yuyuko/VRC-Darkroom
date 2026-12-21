@@ -105,6 +105,7 @@ def test_vr_renderer_themes_languages_and_hit_test() -> None:
                     style="adaptive_airy",
                     frame_style="classic_white",
                     metadata_mode="share",
+                    watermark_enabled=True,
                     watching=True,
                     processed=3,
                     language=lang,
@@ -118,10 +119,11 @@ def test_vr_renderer_themes_languages_and_hit_test() -> None:
                 assert img.size == (PANEL_WIDTH_PX, PANEL_HEIGHT_PX)
 
     # Verify hit boxes for style button, frame button, watch CTA, and close button
-    for index, style in enumerate(("adaptive_airy", "natural", "film", "dream")):
-        assert renderer.hit_test((108 + index * 181) / PANEL_WIDTH_PX, 0.28) == ("style", style)
+    for index, style in enumerate(("adaptive_airy", "natural", "film", "dream", "none")):
+        assert renderer.hit_test((24 + index * 144 + 66) / PANEL_WIDTH_PX, 0.28) == ("style", style)
     assert renderer.hit_test(0.38, 0.54) == ("frame", "classic_white")
     assert renderer.hit_test(0.18, 0.78) == ("toggle_watch", "")
+    assert renderer.hit_test(640 / PANEL_WIDTH_PX, 0.78) == ("toggle_watermark", "")
     assert renderer.hit_test(0.94, 0.08) == ("close", "")
 
 

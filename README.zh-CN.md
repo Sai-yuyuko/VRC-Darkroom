@@ -60,6 +60,13 @@
 
 </details>
 
+### 透明 PNG 签名水印（亮暗自适应投影）
+
+| 亮雪地自适应深色投影效果（`Respite`） |
+| :---: |
+| ![雪地签名水印效果](docs/images/watermark-showcase.jpg) |
+| *自动裁去透明边距，并根据目标角落亮度叠加柔和投影，白色签名在雪地与亮天空中依然清晰可读。* |
+
 ### 桌面端界面与 SteamVR 左手悬浮窗
 
 <p align="center">
@@ -75,7 +82,8 @@
 ## 核心特性
 
 - **VR 中零 GPU / 显存开销**：调色全程在 CPU 上完成，拍照和连拍时不会拖慢 VRChat 帧率或抢占显存。
-- **四套调色风格，自动适配场景**：提供 **Airy（通透，默认）**、**Natural（自然）**、**Film（胶片）** 与 **Dream（梦幻）**，能自动识别日间、夕阳、逆光、夜景、霓虹等光线并平滑过渡，连拍不会突然跳色。
+- **五套预设（四套调色 + 无调色原图模式）**：提供 **Airy（通透，默认）**、**Natural（自然）**、**Film（胶片）** 与 **Dream（梦幻）**，能自动适配日间、夕阳、逆光、夜景、霓虹等场景并平滑过渡；也可选择 **无 / Original** 跳过调色，仅加水印或相框（自动追加 `_Signed` / `_Framed` 后缀，未启用任何处理项时自动跳过）。
+- **可选透明 PNG 签名水印**：支持自定义本地透明 PNG 签名，在添加相框前叠印于照片本体，提供四角定位、大小与不透明度调节、亮背景自适应柔光投影，以及 **SteamVR 左手面板一键开关**。
 - **高光与浅肤色保护**：在提亮暗部与人物的同时护住深蓝夜空、瞳孔反光、白发和冷白皮细节，不易过曝泛白。
 - **SteamVR 左手腕部悬浮面板**：VR 内默认**双击右手 A 键**（可改绑）即可在左手腕呼出面板，用右手射线直接切换调色风格、相框和监听状态；桌面独立运行时**绝不误唤起 SteamVR**。
 - **三种 VRCX 摄影边框**：支持**极简纯白**、**暗房深黑**、**毛玻璃悬浮**，自动展示世界名、摄影师、分辨率与拍摄时间（绝不显示玩家列表）。
@@ -90,6 +98,7 @@
   - 局部高光增益衰减（`0.72–0.96`）与单通道软膝压缩（`>0.85`），防止高饱和红/蓝灯光或脸颊单通道溢出。
   - 透明抠图采用 Alpha 加权统计并跳过空间柔光，消除透明区域隐藏颜色污染和边缘黑边。
 - **并发写入等待池**：最多 8 张照片并行等待写入稳定（默认 `1.2s`），确保抢在 VRCX 写完 PNG `Description` 元数据之后再开始处理。
+- **签名水印引擎**：使用 `getbbox()` 自动裁切透明边距，按 `(path, mtime_ns)` 做内存缓存，基于角落 Rec.709 平均亮度自适应计算 `GaussianBlur` 投影强度，文件缺失或损坏时自动跳过并记录日志。
 - **OpenVR 悬浮面板**：采用双缓冲交替贴图消除点击闪烁，并通过 Win32 进程检测 `vrserver.exe` 防止误启动 SteamVR。
 - **路径与架构**：读取 `%LocalAppData%Low\VRChat\VRChat\config.json` 中的 `picture_output_folder`，并回退到 `SHGetKnownFolderPath(FOLDERID_Pictures)`；桌面端基于 Edge WebView2（`pywebview`）+ `pystray` 托盘 + 单实例防多开。
 
@@ -182,6 +191,7 @@ python build.py
   - [空と海の境界 - Where Sky Meets Sea](https://vrchat.com/home/world/wrld_da637424-23ca-47b9-a5aa-390c93cd1bbd)
   - [Sillent trees](https://vrchat.com/home/world/wrld_3b449bdd-2186-4e04-9dac-3480d8505424)
   - [星屑の記憶](https://vrchat.com/home/world/wrld_5a8d80b4-b8aa-43aa-a30d-12ab16ec3e51)
+  - [Respite](https://vrchat.com/home/world/wrld_3af83164-4889-4815-a4b2-1b06abccf18d)
 - **出镜模型**：
   - [Eku (エク)](https://booth.pm/ja/items/7328764) — sep-neko-ya
   - [Salt (ソルト)](https://booth.pm/ja/items/8962830) — あまとうさぎ (komado)

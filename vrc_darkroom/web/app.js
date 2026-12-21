@@ -18,6 +18,7 @@ const I18N = {
     style_natural: "Natural · v3.3",
     style_film: "Film",
     style_dream: "Dream",
+    style_none: "Original (No Grading)",
     format_label: "Output Format",
     frame_label: "Photo Frame (VRCX)",
     frame_none: "None",
@@ -25,6 +26,18 @@ const I18N = {
     frame_darkroom_black: "Darkroom Black",
     frame_blurred_glass: "Blurred Glass",
     show_frame_author: "Show Photographer Name",
+    watermark_enabled: "Signature Watermark (PNG)",
+    watermark_file: "Signature PNG",
+    watermark_none_selected: "No PNG selected",
+    watermark_select: "Select PNG",
+    watermark_clear: "Clear",
+    watermark_pos_label: "Position",
+    wm_tl: "Top-Left",
+    wm_tr: "Top-Right",
+    wm_bl: "Bottom-Left",
+    wm_br: "Bottom-Right",
+    wm_scale_lbl: "Watermark Size",
+    wm_opacity_lbl: "Opacity",
     resolution_label: "Target Resolution",
     res_all: "All",
     res_custom: "Custom",
@@ -77,6 +90,7 @@ const I18N = {
     style_natural: "自然 · Natural v3.3",
     style_film: "胶片 · Film",
     style_dream: "梦幻 · Dream",
+    style_none: "无 · 原图不调色 (Original)",
     format_label: "输出格式",
     frame_label: "VRCX 摄影边框",
     frame_none: "无边框",
@@ -84,6 +98,18 @@ const I18N = {
     frame_darkroom_black: "暗房深黑 (Darkroom Black)",
     frame_blurred_glass: "毛玻璃悬浮 (Blurred Glass)",
     show_frame_author: "显示拍摄者昵称",
+    watermark_enabled: "签名水印 (PNG)",
+    watermark_file: "签名文件",
+    watermark_none_selected: "未选择 PNG 文件",
+    watermark_select: "选择 PNG",
+    watermark_clear: "清空",
+    watermark_pos_label: "水印位置",
+    wm_tl: "左上",
+    wm_tr: "右上",
+    wm_bl: "左下",
+    wm_br: "右下",
+    wm_scale_lbl: "水印大小",
+    wm_opacity_lbl: "不透明度",
     resolution_label: "目标分辨率",
     res_all: "全部",
     res_custom: "自定义",
@@ -135,6 +161,7 @@ const I18N = {
     style_natural: "ナチュラル · v3.3",
     style_film: "フィルム",
     style_dream: "ドリーム",
+    style_none: "なし · 調整なし (Original)",
     format_label: "出力形式",
     frame_label: "VRCX フォトフレーム",
     frame_none: "なし",
@@ -142,6 +169,18 @@ const I18N = {
     frame_darkroom_black: "ダークルームブラック",
     frame_blurred_glass: "すりガラス風 (Blurred Glass)",
     show_frame_author: "撮影者名を表示",
+    watermark_enabled: "署名透かし (PNG)",
+    watermark_file: "署名 PNG",
+    watermark_none_selected: "PNG 未選択",
+    watermark_select: "PNG を選択",
+    watermark_clear: "クリア",
+    watermark_pos_label: "配置",
+    wm_tl: "左上",
+    wm_tr: "右上",
+    wm_bl: "左下",
+    wm_br: "右下",
+    wm_scale_lbl: "サイズ",
+    wm_opacity_lbl: "不透明度",
     resolution_label: "対象解像度",
     res_all: "すべて",
     res_custom: "カスタム",
@@ -183,6 +222,7 @@ const state = {
   season: "spring",
   watching: false,
   processed: 0,
+  watermark_path: "",
 };
 
 const $ = (id) => document.getElementById(id);
@@ -211,6 +251,7 @@ function applyTranslations() {
   const toggleBtn = $("btn-toggle-watch");
   toggleBtn.textContent = tr(state.watching ? "stop_watching" : "start_watching");
   toggleBtn.classList.toggle("is-watching", state.watching);
+  refreshWatermarkFileLabel();
 }
 
 function applyAppearance() {
@@ -242,6 +283,11 @@ function collectPayload() {
     output_format: getSegmented("seg-format") || "PNG",
     frame_style: $("sel-frame").value,
     show_frame_author: $("chk-frame-author").checked,
+    watermark_enabled: $("chk-watermark").checked,
+    watermark_path: state.watermark_path,
+    watermark_position: getSegmented("seg-wm-pos") || "bottom-right",
+    watermark_scale: Number((parseInt($("sld-wm-scale").value, 10) / 100).toFixed(2)),
+    watermark_opacity: Number((parseInt($("sld-wm-opacity").value, 10) / 100).toFixed(2)),
     res_mode: getSegmented("seg-res") || "2560x1440",
     custom_res: $("inp-custom-res").value.trim(),
     allow_portrait: $("chk-portrait").checked,
@@ -263,12 +309,31 @@ function collectPayload() {
   };
 }
 
+function refreshWatermarkFileLabel() {
+  const lbl = $("lbl-watermark-file");
+  const raw = (state.watermark_path || "").trim();
+  if (!raw) {
+    lbl.textContent = tr("watermark_none_selected");
+    lbl.title = "";
+    lbl.classList.remove("has-file");
+    $("btn-clear-watermark").disabled = true;
+    return;
+  }
+  const parts = raw.split(/[\\/]/);
+  lbl.textContent = parts[parts.length - 1] || raw;
+  lbl.title = raw;
+  lbl.classList.add("has-file");
+  $("btn-clear-watermark").disabled = false;
+}
+
 function refreshSliderText() {
   $("val-strength").textContent = `${parseFloat($("sld-strength").value).toFixed(2)}x`;
   $("val-jpeg").textContent = $("sld-jpeg").value;
   $("val-bloom").textContent = `${parseFloat($("sld-bloom").value).toFixed(2)}x`;
   $("val-sharpness").textContent = `${parseFloat($("sld-sharpness").value).toFixed(2)}x`;
   $("val-settle").textContent = `${parseFloat($("sld-settle").value).toFixed(1)}s`;
+  $("val-wm-scale").textContent = `${$("sld-wm-scale").value}%`;
+  $("val-wm-opacity").textContent = `${$("sld-wm-opacity").value}%`;
 }
 
 function updateJpegSliderState() {
@@ -279,13 +344,19 @@ function updateJpegSliderState() {
 }
 
 function updateControlState() {
-  $("chk-highlights").disabled = $("sel-style").value === "natural";
-  $("chk-auto-strength").disabled = !["adaptive_airy", "natural", "film", "dream"].includes($("sel-style").value);
+  const st = $("sel-style").value;
+  const noGrade = st === "none";
+  $("chk-highlights").disabled = st === "natural" || noGrade;
+  $("chk-auto-strength").disabled = !["adaptive_airy", "natural", "film", "dream"].includes(st);
+  ["sld-strength", "sld-bloom", "sld-sharpness"].forEach((id) => {
+    $(id).disabled = noGrade;
+  });
   const hidden = $("sel-metadata").value === "private";
   $("sel-frame").disabled = hidden;
   const noFrame = hidden || $("sel-frame").value === "none";
   $("chk-frame-author").disabled = noFrame;
   $("wrap-frame-author").classList.toggle("is-disabled", noFrame);
+  $("watermark-panel").classList.toggle("is-hidden", !$("chk-watermark").checked);
   $("sel-vr-binding").disabled = !$("chk-vr-overlay").checked;
 }
 
@@ -303,6 +374,12 @@ function hydrateState(data) {
   setSegmented("seg-format", (data.output_format || "PNG").toUpperCase());
   $("sel-frame").value = data.frame_style || "none";
   $("chk-frame-author").checked = Boolean(data.show_frame_author);
+  $("chk-watermark").checked = Boolean(data.watermark_enabled);
+  state.watermark_path = data.watermark_path || "";
+  setSegmented("seg-wm-pos", data.watermark_position || "bottom-right");
+  $("sld-wm-scale").value = Math.round((data.watermark_scale ?? 0.20) * 100);
+  $("sld-wm-opacity").value = Math.round((data.watermark_opacity ?? 0.85) * 100);
+  refreshWatermarkFileLabel();
   updateControlState();
   setSegmented("seg-res", data.res_mode || "2560x1440");
   $("inp-custom-res").value = data.custom_res || "1920x1080";
@@ -350,6 +427,7 @@ window.__vrcPushState = function (patch) {
   if ("processed" in patch) state.processed = Number(patch.processed);
   if ("style" in patch && patch.style) $("sel-style").value = patch.style;
   if ("frame_style" in patch && patch.frame_style) $("sel-frame").value = patch.frame_style;
+  if ("watermark_enabled" in patch) $("chk-watermark").checked = Boolean(patch.watermark_enabled);
   updateControlState();
   applyTranslations();
 };
@@ -395,9 +473,36 @@ function bindEvents() {
     });
   });
 
-  ["sld-strength", "sld-jpeg", "sld-bloom", "sld-sharpness", "sld-settle"].forEach((id) => {
+  ["sld-strength", "sld-jpeg", "sld-bloom", "sld-sharpness", "sld-settle", "sld-wm-scale", "sld-wm-opacity"].forEach((id) => {
     $(id).addEventListener("input", refreshSliderText);
     $(id).addEventListener("change", () => api().save_settings(collectPayload()));
+  });
+
+  $("chk-watermark").addEventListener("change", () => {
+    updateControlState();
+    api().save_settings(collectPayload());
+  });
+
+  $("seg-wm-pos").querySelectorAll(".seg-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      setSegmented("seg-wm-pos", btn.dataset.val);
+      api().save_settings(collectPayload());
+    });
+  });
+
+  $("btn-browse-watermark").addEventListener("click", async () => {
+    const chosen = await api().browse_watermark_png();
+    if (chosen) {
+      state.watermark_path = chosen;
+      refreshWatermarkFileLabel();
+      api().save_settings(collectPayload());
+    }
+  });
+
+  $("btn-clear-watermark").addEventListener("click", () => {
+    state.watermark_path = "";
+    refreshWatermarkFileLabel();
+    api().save_settings(collectPayload());
   });
 
   $("sel-style").addEventListener("change", updateControlState);

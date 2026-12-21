@@ -189,12 +189,15 @@ _VR_STRINGS: dict[str, dict[str, str]] = {
         "style_natural": "Natural",
         "style_film": "Film",
         "style_dream": "Dream",
+        "style_none": "Original",
         "frame_none": "None",
         "frame_classic_white": "Classic White",
         "frame_darkroom_black": "Darkroom Black",
         "frame_blurred_glass": "Blurred Glass",
         "start_watching": "Start Watching",
         "stop_watching": "Stop Watching",
+        "wm_on": "Watermark: ON",
+        "wm_off": "Watermark: OFF",
         "no_scene": "Ready — waiting for next photo",
         "bind_right_a": "Double-tap Right A",
         "bind_right_b": "Double-tap Right B",
@@ -213,12 +216,15 @@ _VR_STRINGS: dict[str, dict[str, str]] = {
         "style_natural": "自然",
         "style_film": "胶片",
         "style_dream": "梦幻",
+        "style_none": "无 · 原图",
         "frame_none": "无边框",
         "frame_classic_white": "极简纯白",
         "frame_darkroom_black": "暗房深黑",
         "frame_blurred_glass": "毛玻璃悬浮",
         "start_watching": "开始监听",
         "stop_watching": "停止监听",
+        "wm_on": "水印: 开",
+        "wm_off": "水印: 关",
         "no_scene": "就绪 — 等待下一张照片",
         "bind_right_a": "双击右手 A",
         "bind_right_b": "双击右手 B",
@@ -237,12 +243,15 @@ _VR_STRINGS: dict[str, dict[str, str]] = {
         "style_natural": "自然",
         "style_film": "フィルム",
         "style_dream": "ドリーム",
+        "style_none": "なし",
         "frame_none": "なし",
         "frame_classic_white": "クラシック白",
         "frame_darkroom_black": "暗室ブラック",
         "frame_blurred_glass": "すりガラス",
         "start_watching": "監視を開始",
         "stop_watching": "監視を停止",
+        "wm_on": "透かし: ON",
+        "wm_off": "透かし: OFF",
         "no_scene": "待機中 — 次の写真を待っています",
         "bind_right_a": "右 A ダブルタップ",
         "bind_right_b": "右 B ダブルタップ",
@@ -563,6 +572,7 @@ class VROverlayRenderer:
         style: str = "adaptive_airy",
         frame_style: str = "none",
         metadata_mode: str = "share",
+        watermark_enabled: bool = False,
         watching: bool = False,
         processed: int = 0,
         language: str = "en",
@@ -635,6 +645,7 @@ class VROverlayRenderer:
             ("natural", strings["style_natural"]),
             ("film", strings["style_film"]),
             ("dream", strings["style_dream"]),
+            ("none", strings["style_none"]),
         ]
         self._draw_pill_row(
             draw,
@@ -703,12 +714,40 @@ class VROverlayRenderer:
 
         scene_msg = last_scene_text.strip() or strings["no_scene"]
         f_scene = self._load_font("ui", 16, lang, scene_msg)
-        draw.text((262, 338), scene_msg[:54], fill=pal.text_primary, font=f_scene)
+        draw.text((262, 338), scene_msg[:34], fill=pal.text_primary, font=f_scene)
 
         bind_key = f"bind_{vr_toggle_binding if vr_toggle_binding in VR_BINDINGS else 'right_a'}"
         hint_msg = strings.get(bind_key, strings["bind_right_a"])
         f_hint = self._load_font("ui", 14, lang, hint_msg)
         draw.text((262, 370), hint_msg, fill=pal.cerulean, font=f_hint)
+
+        # Watermark quick toggle (footer right)
+        wm_box = (560, 332, 720, 392)
+        self._buttons.append((wm_box, "toggle_watermark", ""))
+        is_wm_hov = hovered == ("toggle_watermark", "")
+        wm_lbl = strings["wm_on"] if watermark_enabled else strings["wm_off"]
+        if watermark_enabled:
+            wm_fill = pal.sakura_soft
+            wm_outline = pal.sakura
+            wm_txt = pal.sakura
+            wm_w = 2
+        elif is_wm_hov:
+            wm_fill = pal.surface
+            wm_outline = pal.cerulean
+            wm_txt = pal.text_primary
+            wm_w = 2
+        else:
+            wm_fill = pal.surface
+            wm_outline = pal.border
+            wm_txt = pal.text_secondary
+            wm_w = 1
+        draw.rounded_rectangle(wm_box, radius=18, fill=wm_fill, outline=wm_outline, width=wm_w)
+        f_wm = self._load_font("ui_bold" if watermark_enabled else "ui", 16, lang, wm_lbl)
+        wm_tw = draw.textlength(wm_lbl, font=f_wm)
+        if wm_tw > 142:
+            f_wm = self._load_font("ui_bold" if watermark_enabled else "ui", 14, lang, wm_lbl)
+            wm_tw = draw.textlength(wm_lbl, font=f_wm)
+        draw.text((wm_box[0] + (160 - wm_tw) / 2, wm_box[1] + 20), wm_lbl, fill=wm_txt, font=f_wm)
 
         # Hover laser dot
         if hover_uv is not None:
@@ -957,6 +996,7 @@ class VROverlayController:
             "style": "adaptive_airy",
             "frame_style": "none",
             "metadata_mode": "share",
+            "watermark_enabled": False,
             "watching": False,
             "processed": 0,
             "language": "en",
@@ -1344,6 +1384,7 @@ class VROverlayController:
             style=str(snap["style"]),
             frame_style=str(snap["frame_style"]),
             metadata_mode=str(snap["metadata_mode"]),
+            watermark_enabled=bool(snap["watermark_enabled"]),
             watching=bool(snap["watching"]),
             processed=int(snap["processed"]),
             language=str(snap["language"]),

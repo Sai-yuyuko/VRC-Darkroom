@@ -60,6 +60,13 @@ It watches your VRChat photo folder, waits for VRChat and [**VRCX**](https://git
 
 </details>
 
+### PNG Signature Watermark (Adaptive Shadow)
+
+| Adaptive Contrast Shadow on Bright Snow (`Respite`) |
+| :---: |
+| ![PNG Signature Watermark on Snow](docs/images/watermark-showcase.jpg) |
+| *Auto-trimmed transparent PNG with corner luminance-adaptive drop shadow — white signatures stay crisp even over bright snow.* |
+
 ### Desktop Companion & SteamVR Left-Hand Overlay
 
 <p align="center">
@@ -75,7 +82,8 @@ It watches your VRChat photo folder, waits for VRChat and [**VRCX**](https://git
 ## Key Features
 
 - **Zero GPU / VRAM Overhead in VR**: Runs purely on the CPU so your VRChat frame rate and VRAM stay untouched while taking photos.
-- **4 Color-Grading Looks with Smooth Auto-Adaptation**: **Airy** (default), **Natural**, **Film**, and **Dream** automatically adapt to daylight, sunset, backlit portraits, night worlds, and neon scenes without jarring jumps between burst shots.
+- **5 Presets (4 Color-Grading Looks + Original)**: **Airy** (default), **Natural**, **Film**, and **Dream** smoothly adapt to daylight, sunset, backlit portraits, night worlds, and neon scenes; or pick **Original** (`none`) to skip color grading and apply only watermarks/frames (`_Signed` / `_Framed` suffixes, auto-skipping when neither is enabled).
+- **Optional PNG Signature Watermark**: Overlay any local transparent PNG signature onto the photo body before framing, with 4 corner positions, size/opacity sliders, automatic contrast drop shadow over bright snow or sky, and a quick **ON / OFF** toggle in the SteamVR wrist overlay.
 - **Highlight & Skin-Tone Protection**: Keeps bright night skies, eyes, white hair, and pale-skin avatars detailed instead of blowing them out.
 - **SteamVR Left-Hand Wrist Panel**: Double-tap **Right A** (remappable) to summon a floating panel on your left wrist, switch presets/frames with a right-hand laser pointer, and feel haptic clicks—**never auto-launches SteamVR** when used on desktop.
 - **3 Optional VRCX Photo Frames**: **Classic White**, **Darkroom Black**, and **Blurred Glass**, showing the world name, photographer, resolution, and date (never exposes the `players` list).
@@ -90,6 +98,7 @@ It watches your VRChat photo folder, waits for VRChat and [**VRCX**](https://git
   - Local highlight protection (`0.72–0.96` gain roll-off) and per-channel soft-knee compression (`>0.85`).
   - Alpha-weighted tone analysis prevents hidden RGB values in transparent areas from tinting cutouts and skips spatial bloom to avoid dark edge halos.
 - **Concurrent Burst Settle Pool**: Up to 8 files settle concurrently (`1.2s` default) so VRCX finishes appending `Description` metadata before grading starts.
+- **Signature Watermark Engine**: Auto-trims empty transparent margins (`getbbox()`), caches by `(path, mtime_ns)`, computes Rec.709 corner luminance to scale `GaussianBlur` drop-shadow strength, and skips gracefully with a warning if the PNG is moved or corrupted.
 - **OpenVR Wrist Overlay**: Ping-pong double-buffered overlay textures eliminate 1-frame click flicker; a Win32 `vrserver.exe` process guard ensures SteamVR is never spawned automatically.
 - **Path & App Architecture**: Reads `picture_output_folder` from `%LocalAppData%Low\VRChat\VRChat\config.json` with `SHGetKnownFolderPath(FOLDERID_Pictures)` fallback; Edge WebView2 (`pywebview`), `pystray` tray integration, single-instance guard, and `--cli` mode.
 
@@ -182,6 +191,7 @@ The portable application folder is output to `dist/VRC-Darkroom/`.
   - [空と海の境界 - Where Sky Meets Sea](https://vrchat.com/home/world/wrld_da637424-23ca-47b9-a5aa-390c93cd1bbd)
   - [Sillent trees](https://vrchat.com/home/world/wrld_3b449bdd-2186-4e04-9dac-3480d8505424)
   - [星屑の記憶](https://vrchat.com/home/world/wrld_5a8d80b4-b8aa-43aa-a30d-12ab16ec3e51)
+  - [Respite](https://vrchat.com/home/world/wrld_3af83164-4889-4815-a4b2-1b06abccf18d)
 - **Showcase Avatars**:
   - [Eku (エク)](https://booth.pm/ja/items/7328764) — sep-neko-ya
   - [Salt (ソルト)](https://booth.pm/ja/items/8962830) — あまとうさぎ (komado)

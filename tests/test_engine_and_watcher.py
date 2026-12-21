@@ -38,10 +38,9 @@ def test_landscape_all_styles(tmp_path: Path) -> None:
     _make_sample_image(2560, 1440).save(src)
 
     for style in AVAILABLE_STYLES:
+        if style == "none":
+            continue
         cfg = OptimizerConfig(
-            watch_dir=watch,
-            output_dir=out / style,
-            target_size=(2560, 1440),
             style=style,
             output_format="PNG",
         )
@@ -78,6 +77,8 @@ def test_rgba_transparent_cutout_preserves_alpha_and_saves_both(tmp_path: Path) 
     _make_sample_image(128, 128, mode="RGBA").save(src)
 
     for style in AVAILABLE_STYLES:
+        if style == "none":
+            continue
         cfg = OptimizerConfig(
             watch_dir=watch,
             output_dir=out / style,

@@ -9,6 +9,7 @@ from pathlib import Path
 from typing import Any, Optional, Tuple
 
 from .paths import default_output_dir, detect_vrchat_photo_dir, get_app_config_path
+from .watermark import WATERMARK_POSITIONS
 
 STARTUP_REG_PATH = r"Software\Microsoft\Windows\CurrentVersion\Run"
 STARTUP_VALUE_NAME = "VRC-Darkroom"
@@ -54,6 +55,11 @@ class OptimizerConfig:
     vr_overlay_enabled: bool = True
     vr_toggle_binding: str = "right_a"
     highlight_protection: bool = True
+    watermark_enabled: bool = False
+    watermark_path: str = ""
+    watermark_position: str = "bottom-right"
+    watermark_scale: float = 0.20
+    watermark_opacity: float = 0.85
 
     def to_dict(self) -> dict[str, Any]:
         """Serialize configuration to a JSON-compatible dictionary."""
@@ -86,6 +92,11 @@ class OptimizerConfig:
             "season": self.season,
             "vr_overlay_enabled": self.vr_overlay_enabled,
             "vr_toggle_binding": self.vr_toggle_binding,
+            "watermark_enabled": self.watermark_enabled,
+            "watermark_path": self.watermark_path,
+            "watermark_position": self.watermark_position,
+            "watermark_scale": self.watermark_scale,
+            "watermark_opacity": self.watermark_opacity,
         }
 
     @classmethod
@@ -180,6 +191,24 @@ class OptimizerConfig:
                 if str(data.get("vr_toggle_binding", defaults.vr_toggle_binding)).lower()
                 in ("right_a", "right_b", "left_x", "left_y", "grip_a")
                 else defaults.vr_toggle_binding
+            ),
+            watermark_enabled=bool(
+                data.get("watermark_enabled", defaults.watermark_enabled)
+            ),
+            watermark_path=str(data.get("watermark_path", defaults.watermark_path)).strip(),
+            watermark_position=(
+                str(data.get("watermark_position", defaults.watermark_position)).lower()
+                if str(data.get("watermark_position", defaults.watermark_position)).lower()
+                in WATERMARK_POSITIONS
+                else defaults.watermark_position
+            ),
+            watermark_scale=max(
+                0.10,
+                min(0.35, float(data.get("watermark_scale", defaults.watermark_scale))),
+            ),
+            watermark_opacity=max(
+                0.30,
+                min(1.00, float(data.get("watermark_opacity", defaults.watermark_opacity))),
             ),
         )
 

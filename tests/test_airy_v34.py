@@ -62,7 +62,7 @@ def test_airy_bloom_reaches_moderate_emitters():
 
 
 def test_retired_presets_migrate_to_current_modes():
-    assert set(AVAILABLE_STYLES) == set(MODES)
+    assert set(AVAILABLE_STYLES) - {"none"} == set(MODES)
     for old, current in (("dreamy_film", "dream"), ("cinematic_vivid", "film")):
         cfg = OptimizerConfig.from_dict({"style": old, "strength_scale": 1.2})
         assert cfg.to_dict()["style"] == current

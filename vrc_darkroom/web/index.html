@@ -70,6 +70,7 @@
             <option value="natural" data-i18n="style_natural">Natural</option>
             <option value="film" data-i18n="style_film">Film</option>
             <option value="dream" data-i18n="style_dream">Dream</option>
+            <option value="none" data-i18n="style_none">Original (No Grading)</option>
           </select>
         </div>
         <div class="control-group">
@@ -97,6 +98,40 @@
             <input type="checkbox" id="chk-frame-author" />
             <span data-i18n="show_frame_author">Show Photographer Name</span>
           </label>
+        </div>
+      </div>
+
+      <div class="watermark-block">
+        <label class="chk">
+          <input type="checkbox" id="chk-watermark" />
+          <span data-i18n="watermark_enabled">Signature Watermark (PNG)</span>
+        </label>
+        <div class="watermark-panel is-hidden" id="watermark-panel">
+          <div class="wm-file-row">
+            <span class="field-label" data-i18n="watermark_file">Signature PNG</span>
+            <span class="wm-file-name" id="lbl-watermark-file">No PNG selected</span>
+            <button class="btn" id="btn-browse-watermark" data-i18n="watermark_select">Select PNG</button>
+            <button class="btn" id="btn-clear-watermark" data-i18n="watermark_clear">Clear</button>
+          </div>
+          <div class="wm-pos-row">
+            <span class="field-label" data-i18n="watermark_pos_label">Position</span>
+            <div class="seg-group" id="seg-wm-pos">
+              <button class="seg-btn" data-val="top-left" data-i18n="wm_tl">Top-Left</button>
+              <button class="seg-btn" data-val="top-right" data-i18n="wm_tr">Top-Right</button>
+              <button class="seg-btn" data-val="bottom-left" data-i18n="wm_bl">Bottom-Left</button>
+              <button class="seg-btn is-active" data-val="bottom-right" data-i18n="wm_br">Bottom-Right</button>
+            </div>
+          </div>
+          <div class="sliders-grid">
+            <div class="slider-box">
+              <label><span data-i18n="wm_scale_lbl">Watermark Size</span><span id="val-wm-scale">20%</span></label>
+              <input type="range" id="sld-wm-scale" min="10" max="35" step="1" value="20" />
+            </div>
+            <div class="slider-box">
+              <label><span data-i18n="wm_opacity_lbl">Opacity</span><span id="val-wm-opacity">85%</span></label>
+              <input type="range" id="sld-wm-opacity" min="30" max="100" step="1" value="85" />
+            </div>
+          </div>
         </div>
       </div>
 

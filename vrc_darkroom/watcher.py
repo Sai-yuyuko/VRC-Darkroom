@@ -151,6 +151,20 @@ class VRChatPhotoWatcher:
         with self._state_lock:
             self._in_flight.discard(key)
 
+    def _emit_skip(self, filename: str, batch: bool = False) -> None:
+        if self.optimizer.last_skip_reason == "no_op":
+            if self.optimizer.last_watermark_warning:
+                self._emit("WARN", self.optimizer.last_watermark_warning)
+            lang = self.optimizer.config.language
+            msg = {
+                "zh": f"未启用任何处理项，已跳过: {filename}",
+                "ja": f"処理オプションが未設定のためスキップしました: {filename}",
+            }.get(lang, f"No processing options enabled, skipped: {filename}")
+            self._emit("SKIP", msg)
+            return
+        prefix = "Batch skipped (size): " if batch else f"Resolution mismatch (expected {self.config.target_size}): "
+        self._emit("SKIP", f"{prefix}{filename}")
+
     def _report_scene(self) -> None:
         scene = self.optimizer.last_scene
         cfg = self.optimizer.config
@@ -202,12 +216,11 @@ class VRChatPhotoWatcher:
                     self._processed[key] = (st.st_size, st.st_mtime_ns, time.monotonic())
 
                 if outputs is None:
-                    self._emit(
-                        "SKIP",
-                        f"Resolution mismatch (expected {self.config.target_size}): {item.name}",
-                    )
+                    self._emit_skip(item.name)
                 else:
                     self._report_scene()
+                    if self.optimizer.last_watermark_warning:
+                        self._emit("WARN", self.optimizer.last_watermark_warning)
                     self.processed_count += 1
                     if self._on_processed is not None:
                         self._on_processed(self.processed_count)
@@ -284,12 +297,11 @@ class VRChatPhotoWatcher:
             self._emit("ERROR", f"Failed to process {src_path.name}: {exc}")
             return None
         if outputs is None:
-            self._emit(
-                "SKIP",
-                f"Resolution mismatch (expected {self.config.target_size}): {src_path.name}",
-            )
+            self._emit_skip(src_path.name)
         else:
             self._report_scene()
+            if self.optimizer.last_watermark_warning:
+                self._emit("WARN", self.optimizer.last_watermark_warning)
             self.processed_count += 1
             if self._on_processed is not None:
                 self._on_processed(self.processed_count)
@@ -319,12 +331,14 @@ class VRChatPhotoWatcher:
                 if outputs is not None:
                     processed += 1
                     self._report_scene()
+                    if self.optimizer.last_watermark_warning:
+                        self._emit("WARN", self.optimizer.last_watermark_warning)
                     self.processed_count += 1
                     if self._on_processed is not None:
                         self._on_processed(self.processed_count)
                     self._emit("OK", f"Batch optimized: {file_path.name}")
                 else:
-                    self._emit("SKIP", f"Batch skipped (size): {file_path.name}")
+                    self._emit_skip(file_path.name, batch=True)
             except Exception as exc:
                 self._emit("ERROR", f"Batch error ({file_path.name}): {exc}")
             if on_progress is not None:

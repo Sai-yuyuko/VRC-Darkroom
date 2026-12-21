@@ -60,6 +60,13 @@ VRChat の写真フォルダを監視し、VRChat と [**VRCX**](https://github.
 
 </details>
 
+### 透過 PNG 署名透かし（明暗適応ドロップシャドウ）
+
+| 雪景色での明暗適応シャドウ作例（`Respite`） |
+| :---: |
+| ![雪景色での透過 PNG 署名透かし](docs/images/watermark-showcase.jpg) |
+| *余白を自動トリミングし、四隅の明るさに応じて柔らかい影を付与するため、明るい雪面や空でも白い署名がくっきり読めます。* |
+
 ### デスクトップ UI ＆ SteamVR 左手パネル
 
 <p align="center">
@@ -75,7 +82,8 @@ VRChat の写真フォルダを監視し、VRChat と [**VRCX**](https://github.
 ## 主な機能
 
 - **VR 中の GPU / VRAM 負荷ゼロ**：現像処理はすべて CPU で行うため、VRChat のフレームレートや VRAM に影響しません。
-- **シーンに合わせて馴染む 4 種類のプリセット**：**クリア / Airy**（標準）・**自然 / Natural**・**フィルム / Film**・**ドリーム / Dream** を搭載し、昼光・夕焼け・逆光・夜景・ネオンなどを滑らかに自動調整します。
+- **5 種類のプリセット（4 ルック + 調整なし）**：**クリア / Airy**（標準）・**自然 / Natural**・**フィルム / Film**・**ドリーム / Dream** で昼光・夕焼け・逆光・夜景・ネオンを滑らかに自動調整。色調補正をスキップする **なし / Original** を選べば透かしやフレームのみを適用できます（`_Signed` / `_Framed` を自動付与、未設定時はスキップ）。
+- **透過 PNG 署名透かし（任意）**：ローカルの透過 PNG 署名をフレーム前の写真本体に合成。4 隅配置・サイズ・不透明度スライダー、明るい雪面向けの自動シャドウ、**SteamVR 左手パネルでの ON/OFF 切り替え**に対応。
 - **ハイライト＆色白肌保護**：深い夜空や瞳のハイライト、白髪・色白アバターの階調を白飛びさせずに保ちます。
 - **SteamVR 左手リストパネル**：VR 内で**右 A ダブルタップ**（変更可）すると左手首にパネルが出現し、右手レーザーでプリセットやフレームを切り替えられます。デスクトップ利用時に **SteamVR を勝手に起動しません**。
 - **3 種類の VRCX フォトフレーム**：**クラシック白**・**暗室ブラック**・**すりガラス**から選択可能。ワールド名・撮影者名・解像度・撮影日時を表示します（`players` リストは出力しません）。
@@ -90,6 +98,7 @@ VRChat の写真フォルダを監視し、VRChat と [**VRCX**](https://github.
   - 局所ハイライトゲイン減衰（`0.72–0.96`）およびチャンネル別ソフトニー圧縮（`>0.85`）。
   - 透過画像ではアルファ重み付き解析と空間ブルーム除外により、透過領域の色滲みや黒フリンジを防ぎます。
 - **並列書き込み待機プール**：最大 8 枚まで並列でファイル安定を待機（標準 `1.2s`）し、VRCX による PNG `Description` 追記後に現像を実行します。
+- **署名透かしエンジン**：`getbbox()` で透過余白を自動トリミングし、`(path, mtime_ns)` でメモリキャッシュ。四隅の Rec.709 輝度から `GaussianBlur` シャドウ強度を自動調整し、ファイル欠損時は警告ログを出して安全にスキップします。
 - **OpenVR オーバーレイ**：ダブルバッファ切り替えでクリック時のチラつきをゼロ化し、`vrserver.exe` 監視により SteamVR の自動起動を防止します。
 - **パス検出＆構成**：`%LocalAppData%Low\VRChat\VRChat\config.json` の `picture_output_folder` を参照し、`SHGetKnownFolderPath(FOLDERID_Pictures)` へフォールバック。Edge WebView2（`pywebview`）＋ `pystray` ＋多重起動防止を搭載。
 
@@ -182,6 +191,7 @@ python build.py
   - [空と海の境界 - Where Sky Meets Sea](https://vrchat.com/home/world/wrld_da637424-23ca-47b9-a5aa-390c93cd1bbd)
   - [Sillent trees](https://vrchat.com/home/world/wrld_3b449bdd-2186-4e04-9dac-3480d8505424)
   - [星屑の記憶](https://vrchat.com/home/world/wrld_5a8d80b4-b8aa-43aa-a30d-12ab16ec3e51)
+  - [Respite](https://vrchat.com/home/world/wrld_3af83164-4889-4815-a4b2-1b06abccf18d)
 - **使用アバター**：
   - [Eku (エク)](https://booth.pm/ja/items/7328764) — sep-neko-ya
   - [Salt (ソルト)](https://booth.pm/ja/items/8962830) — あまとうさぎ (komado)

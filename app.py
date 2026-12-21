@@ -8,6 +8,7 @@ import time
 from pathlib import Path
 
 from vrc_darkroom import AVAILABLE_STYLES, OptimizerConfig, VRChatPhotoWatcher
+from vrc_darkroom.config import WATERMARK_POSITIONS
 from vrc_darkroom.paths import default_output_dir, detect_vrchat_photo_dir
 
 
@@ -58,6 +59,14 @@ def parse_cli_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument("--metadata", choices=["archive", "share", "private"], default="share")
     parser.add_argument("--no-highlight-protection", action="store_true",
                         help="Disable automatic protection for bright scenes")
+    parser.add_argument("--watermark", type=Path, default=None,
+                        help="Optional transparent PNG signature watermark path")
+    parser.add_argument("--watermark-pos", choices=list(WATERMARK_POSITIONS),
+                        default="bottom-right", help="Watermark corner position")
+    parser.add_argument("--watermark-scale", type=float, default=0.20,
+                        help="Watermark width ratio (0.10-0.35, default: 0.20)")
+    parser.add_argument("--watermark-opacity", type=float, default=0.85,
+                        help="Watermark opacity (0.30-1.00, default: 0.85)")
     return parser.parse_args(argv)
 
 
@@ -79,6 +88,11 @@ def run_cli(args: argparse.Namespace) -> None:
         output_format=args.format,
         metadata_mode=args.metadata,
         highlight_protection=not args.no_highlight_protection,
+        watermark_enabled=args.watermark is not None,
+        watermark_path=str(args.watermark) if args.watermark is not None else "",
+        watermark_position=args.watermark_pos,
+        watermark_scale=max(0.10, min(0.35, args.watermark_scale)),
+        watermark_opacity=max(0.30, min(1.00, args.watermark_opacity)),
     )
     watcher = VRChatPhotoWatcher(config)
     watcher.start()

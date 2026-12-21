@@ -13,6 +13,7 @@ from typing import Any, Optional
 import webview
 
 from .config import (
+    WATERMARK_POSITIONS,
     OptimizerConfig,
     is_windows_startup_enabled,
     load_config,
@@ -98,6 +99,7 @@ class DarkroomBridge:
             style=cfg.style,
             frame_style=cfg.frame_style,
             metadata_mode=cfg.metadata_mode if cfg.preserve_metadata else "private",
+            watermark_enabled=cfg.watermark_enabled,
             watching=self._is_watching(),
             processed=self._processed_total,
             language=cfg.language,
@@ -122,6 +124,15 @@ class DarkroomBridge:
             self._sync_vr_overlay()
             self._push_state()
             self._push_log("INFO", f"VR Overlay -> Frame: {value}")
+        elif action_type == "toggle_watermark":
+            new_val = not self._config.watermark_enabled
+            self._config.watermark_enabled = new_val
+            if self._is_watching() and self._watcher is not None:
+                self._watcher.config = replace(self._watcher.config, watermark_enabled=new_val)
+            save_config(self._config)
+            self._sync_vr_overlay()
+            self._push_state()
+            self._push_log("INFO", f"VR Overlay -> Watermark: {'ON' if new_val else 'OFF'}")
         elif action_type == "toggle_watch":
             self.toggle_watching()
 
@@ -136,6 +147,7 @@ class DarkroomBridge:
             "processed": self._processed_total,
             "style": self._config.style,
             "frame_style": self._config.frame_style,
+            "watermark_enabled": self._config.watermark_enabled,
         }
         self._eval_js(f"window.__vrcPushState({json.dumps(payload)});")
 
@@ -209,6 +221,26 @@ class DarkroomBridge:
                 if str(payload.get("vr_toggle_binding", self._config.vr_toggle_binding)).lower()
                 in VR_BINDINGS
                 else self._config.vr_toggle_binding
+            ),
+            watermark_enabled=bool(
+                payload.get("watermark_enabled", self._config.watermark_enabled)
+            ),
+            watermark_path=str(
+                payload.get("watermark_path", self._config.watermark_path)
+            ).strip(),
+            watermark_position=(
+                str(payload.get("watermark_position", self._config.watermark_position)).lower()
+                if str(payload.get("watermark_position", self._config.watermark_position)).lower()
+                in WATERMARK_POSITIONS
+                else self._config.watermark_position
+            ),
+            watermark_scale=max(
+                0.10,
+                min(0.35, round(float(payload.get("watermark_scale", self._config.watermark_scale)), 2)),
+            ),
+            watermark_opacity=max(
+                0.30,
+                min(1.00, round(float(payload.get("watermark_opacity", self._config.watermark_opacity)), 2)),
             ),
         )
         if self._is_watching():
@@ -341,6 +373,11 @@ class DarkroomBridge:
             "season": cfg.season,
             "vr_overlay_enabled": cfg.vr_overlay_enabled,
             "vr_toggle_binding": cfg.vr_toggle_binding,
+            "watermark_enabled": cfg.watermark_enabled,
+            "watermark_path": cfg.watermark_path,
+            "watermark_position": cfg.watermark_position,
+            "watermark_scale": cfg.watermark_scale,
+            "watermark_opacity": cfg.watermark_opacity,
             "watching": self._is_watching(),
             "processed": self._processed_total,
         }
@@ -374,6 +411,26 @@ class DarkroomBridge:
 
     def browse_output_dir(self) -> Optional[str]:
         return self._pick_folder(self._config.output_dir)
+
+    def browse_watermark_png(self) -> Optional[str]:
+        if self._window is None:
+            return None
+        current = (
+            Path(self._config.watermark_path)
+            if self._config.watermark_path
+            else self._config.watch_dir
+        )
+        directory = str(current.parent if current.is_file() else current)
+        if not Path(directory).exists():
+            directory = ""
+        result = self._window.create_file_dialog(
+            _dialog_mode("OPEN"),
+            directory=directory,
+            file_types=("PNG images (*.png)",),
+        )
+        if result and len(result) > 0:
+            return str(result[0])
+        return None
 
     def auto_detect_watch_dir(self) -> dict[str, str]:
         detected = detect_vrchat_photo_dir()
