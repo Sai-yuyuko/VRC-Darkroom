@@ -4,7 +4,7 @@ from .config import OptimizerConfig, load_config, save_config
 from .engine import AVAILABLE_STYLES, VALID_EXTENSIONS, ImageOptimizer
 from .watcher import VRChatPhotoWatcher
 
-__version__ = "1.1.0"
+__version__ = "1.1.1"
 
 __all__ = [
     "__version__",

@@ -1,4 +1,4 @@
-"""Adaptive Airy v3.7. Scene statistics on a small preview, tone mapping in strips."""
+"""Adaptive Airy v3.8. Scene statistics on a small preview, tone mapping in strips."""
 
 from dataclasses import dataclass
 
@@ -120,12 +120,15 @@ def classify(rgb: np.ndarray, alpha: np.ndarray | None = None, *,
 
     # Allocate the remaining weight in priority order. Only the log label
     # switches discretely. Processing does not depend on file arrival order.
+    # A small pan can double the area of bright sky or pavement. Blend
+    # backlight over a wider range so strength and shadow lift move together.
+    backlit = foreground * _smooth(.03, .23, high)
     profiles = [
         ("illuminated_night", illuminated, .80, .18, .075, .045, .045),
         ("dusk", dusk, .88, .32, .06, .065, .085),
         ("sunset", sunset, 1 + .56 * low, .68, .045, .025, .055),
         ("neon", neon, .65 - .35 * vivid, .075, .04, -.09, .025),
-        ("backlit", foreground * _smooth(.05, .15, high), 1 + .65 * low, .72, .055, .055, .06),
+        ("backlit", backlit, 1 + .65 * low, .72, .055, .055, .06),
         ("night", night, .73 + .4 * avg, .32, .075, .08, .12),
         ("high_key", high_key, .3 + .3 * (1 - high), .06, -.035, .04, .12),
         ("haze", 1 - _smooth(.11, .19, spread), 1.35 - 2 * spread, .18, .26, .13, .015),
@@ -201,6 +204,11 @@ def _look(rgb, y, saturation, guard, focus_weight, style, k):
         shade, sun = (-.032, .022, .052), (.024, .012, -.015)
     elif style == "film":
         # A soft toe, contrast through the middle and a warm shoulder.
+        # Keep the split tone on neutrals, but avoid warming blue whites
+        # or adding a second cyan cast to already cool shadows.
+        cool = _smooth(0., .10, rgb[..., 2] - rgb[..., 0])
+        light *= 1 - .85 * cool
+        shadow *= 1 - .65 * cool
         lift = .026 * (1 - y) ** 6 + .16 * (y - .45) * y * (1 - y) * 4
         lift += .041 * mid * focus_weight
         shade, sun = (-.058, .072, .092), (.068, .012, -.072)

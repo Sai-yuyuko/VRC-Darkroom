@@ -176,7 +176,7 @@ class VRChatPhotoWatcher:
             protection = scene.protection(cfg)
             label = {"zh": "强光保护", "ja": "ハイライト保護"}.get(cfg.language, "Highlight protection")
             suffix = f" | {label} {protection:.0%}" if protection >= .005 else ""
-            self._emit("INFO", f"Airy v3.7 · {PRESET_DISPLAY_LABELS[cfg.style]} | {name} | "
+            self._emit("INFO", f"Airy v3.8 · {PRESET_DISPLAY_LABELS[cfg.style]} | {name} | "
                        f"{factor * cfg.strength_scale:.2f}x | "
                        f"{dark} {scene.shadows:.0%} | {bright} {scene.highlights:.0%}{suffix}")
 

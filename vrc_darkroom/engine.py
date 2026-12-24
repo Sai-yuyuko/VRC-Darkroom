@@ -17,7 +17,7 @@ from .watermark import WatermarkConfig, apply_watermark
 
 VALID_EXTENSIONS = {".png", ".jpg", ".jpeg", ".webp"}
 AVAILABLE_STYLES = {
-    "adaptive_airy": "Airy v3.7 (Default)",
+    "adaptive_airy": "Airy v3.8 (Default)",
     "natural": "Natural (v3.3)",
     "film": "Film",
     "dream": "Dream",
