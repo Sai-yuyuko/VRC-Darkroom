@@ -40,7 +40,9 @@ def test_distinct_color_directions_and_airy_anchors():
     airy = rows["adaptive_airy"]
     assert airy[0].max() == 0 and airy[-1].min() == 255
     assert airy[90].mean() > rows["natural"][90].mean() + 5
-    assert rows["film"][50, 2] > rows["film"][50, 0] + 15
+    # Film v3.9 keeps the cool split tone above the protected blacks.
+    assert 0 < rows["film"][50, 2] - rows["film"][50, 0] <= 12
+    assert rows["film"][80, 2] > rows["film"][80, 0] + 15
     assert rows["film"][190, 0] > rows["film"][190, 2] + 15
     assert rows["dream"][50, 2] > rows["dream"][50, 1] + 10
     assert rows["dream"][0].mean() > rows["film"][0].mean()

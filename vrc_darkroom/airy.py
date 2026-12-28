@@ -1,4 +1,4 @@
-"""Adaptive Airy v3.8. Scene statistics on a small preview, tone mapping in strips."""
+"""Adaptive Airy v3.9. Scene statistics on a small preview, tone mapping in strips."""
 
 from dataclasses import dataclass
 
@@ -55,6 +55,20 @@ def _illuminated_night(y, rb):
                  * _smooth(.015, .12, lower - amber[:h].mean()))
 
 
+def _warm_lamps(y, warm):
+    """Look for local light/dark structure in the warm pixels of a dim scene."""
+    if min(y.shape) < 8:
+        return 0.
+    # Windows and lanterns break up the light, even with a blurred background.
+    # A broad sky gradient has little residual away from the horizon.
+    blur = ImageFilter.BoxBlur(max(1., min(y.shape) * .035))
+    gray = Image.fromarray(np.rint(y * 255).astype("uint8"))
+    residual = ImageChops.difference(gray, gray.filter(blur))
+    texture = np.asarray(residual.filter(blur), dtype=np.float32) / 255
+    structured = (warm * _smooth(.018, .085, texture)).sum() / max(warm.sum(), 1e-5)
+    return float(_smooth(.39, .64, structured))
+
+
 def _smooth_blue_sky(rgb, y, vivid_pixels):
     """Discount broad blue gradients, retaining fine lights and colorful edges."""
     h, w = y.shape
@@ -97,7 +111,6 @@ def classify(rgb: np.ndarray, alpha: np.ndarray | None = None, *,
     chroma = peak - rgb.min(axis=-1)
     vivid_pixels = _smooth(.26, .42, chroma) * _smooth(.48, .62, peak)
     vivid = mean(vivid_pixels)
-    warm = mean(_smooth(.11, .23, rgb[..., 0] - rgb[..., 2]) * _smooth(.4, .5, y))
 
     if alpha is not None:
         return Scene("cutout", .55 + .6 * low, .38, .035, .07, 0, low, high)
@@ -106,6 +119,8 @@ def classify(rgb: np.ndarray, alpha: np.ndarray | None = None, *,
     # Mixed twilight needs both warm light and visible cool midtones.
     # A few lamps or nearly black blue shadows alone are insufficient.
     rb = rgb[..., 0] - rgb[..., 2]
+    warm_pixels = _smooth(.11, .23, rb) * _smooth(.4, .5, y)
+    warm = mean(warm_pixels)
     illuminated = _illuminated_night(y, rb) if spatial else 0.
     peach = mean(_smooth(.06, .20, rb) * _smooth(.38, .60, y))
     blue = mean(_smooth(.10, .25, -rb) * _smooth(.08, .20, y))
@@ -136,12 +151,18 @@ def classify(rgb: np.ndarray, alpha: np.ndarray | None = None, *,
     ]
     remaining = 1.
     scores = {}
-    params = np.zeros(5)
-    for name, confidence, *values in profiles:
+    for name, confidence, *_ in profiles:
         score = remaining * confidence
         scores[name] = score
-        params += score * np.asarray(values)
         remaining -= score
+    # Reassign only the sunset share. Releasing it to the priority chain
+    # would route saturated amber lamps into the neon or backlit profile.
+    dim = 1 - _smooth(.33, .41, avg)
+    if spatial and dim and scores["sunset"]:
+        lamps = scores["sunset"] * dim * _warm_lamps(y, warm_pixels)
+        scores["sunset"] -= lamps
+        scores["night"] += lamps
+    params = sum(scores[name] * np.asarray(values) for name, _, *values in profiles)
     params[0] = np.clip(params[0], .3, 1.4)
     # Bright amber lights can occupy a tiny fraction of a night shot.
     # Require green as well as red to avoid counting dark red foliage.
@@ -212,6 +233,12 @@ def _look(rgb, y, saturation, guard, focus_weight, style, k):
         lift = .026 * (1 - y) ** 6 + .16 * (y - .45) * y * (1 - y) * 4
         lift += .041 * mid * focus_weight
         shade, sun = (-.058, .072, .092), (.068, .012, -.072)
+        # Replace most of the cyan offset on near-black neutrals with its
+        # luminance equivalent. Preserve the toe and the higher split tones.
+        black = (1 - _smooth(.18, .36, y)) * (1 - _smooth(.16, .40, saturation))
+        removed = .78 * black * shadow
+        lift += float(luminance(np.asarray(shade))) * removed * neutral
+        shadow -= removed
         rgb += .12 * (y[..., None] - rgb) * power[..., None]
     else:  # Dream: pastel blacks, soft contrast and luminous pink highlights.
         lift = .067 * (1 - y) ** 3 + mid * (.035 + .036 * focus_weight)

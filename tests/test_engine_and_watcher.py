@@ -41,6 +41,8 @@ def test_landscape_all_styles(tmp_path: Path) -> None:
         if style == "none":
             continue
         cfg = OptimizerConfig(
+            watch_dir=watch,
+            output_dir=out / style,
             style=style,
             output_format="PNG",
         )

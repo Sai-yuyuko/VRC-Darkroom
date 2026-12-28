@@ -93,7 +93,8 @@ It watches your VRChat photo folder, waits for VRChat and [**VRCX**](https://git
 <details>
 <summary>Technical Details (Engine, OpenVR Overlay, and Pipeline)</summary>
 
-- **Adaptive Airy v3.8 Engine (NumPy + Pillow)**:
+- **Adaptive Airy v3.9 Engine (NumPy + Pillow)**:
+  - Film keeps dark neutral fabrics closer to their original color while lifting shadows. In dim scenes, local brightness variation helps distinguish lanterns and lit windows from a smooth sunset sky.
   - Film reduces split toning on already cool shadows and highlights. A wider backlight transition keeps exposure changes more gradual as framing shifts.
   - Continuous multi-scene blending across Daylight, Sunset, Backlit, Night, Illuminated Night, Neon, Dusk, High-Key, Low-Contrast, and Alpha-Weighted Cutout profiles.
   - Local highlight protection (`0.72–0.96` gain roll-off) and per-channel soft-knee compression (`>0.85`).
